@@ -1,0 +1,30 @@
+# Modernized Forensic Fingerprint System Configuration
+
+# Quality Assessment Directive
+# Set threshold to "auto" to dynamically compute it on the Dev set (maximizing Youden's J statistic).
+# Alternatively, specify a hard threshold like 40.
+quality:
+  cqi_threshold: "auto"
+  nfiq2_path: ""  # Optional path to NFIQ2 command-line executable if available
+
+# DeepPrint Wrapper Configurations
+deepprint:
+  weights_path: "best_model.pyt"
+  device: "auto"       # "cpu", "cuda", or "auto"
+  target_size: 299
+
+# SourceAFIS Client Configurations
+sourceafis:
+  default_dpi: 500.0
+  # Resolves resolution based on dataset context
+  dpi_configs:
+    FVC2002_Db1_a: 500.0
+    FVC2002_Db2_a: 569.0
+    FVC2004_Db1_a: 500.0
+    FVC2004_Db2_a: 569.0
+
+# Score Fusion and Calibration configurations
+fusion:
+  dev_split_ratio: 0.60             # Ratio of Subject IDs mapped to the Development Set
+  calibration_method: "logistic"    # "logistic" (Platt scaling)
+  calibration_params_path: "fingerprint_evaluation_audit/calibration_params.json"

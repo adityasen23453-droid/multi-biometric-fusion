@@ -1,0 +1,80 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pkl
+*.npz
+*.pickle
+
+# Large Binaries / Weights / Models
+*.onnx
+*.pth
+*.pt
+*.pb
+*.bin
+*.model
+*.weights
+*.h5
+
+# Libraries & Archives
+*.jar
+*.zip
+*.tar
+*.gz
+*.rar
+*.7z
+
+# Generated Plots & HTML files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.html
+*.pdf
+
+# Datasets
+/Chimeric_Dataset/
+/Chimeric_Dataset_Noisy/
+/FVC2002/
+/Face dataset/
+/Fingerprint dataset/
+/SOCOFing/
+/Used_Faces/
+/Used_Fingerprints/
+/Used_Irises/
+/all images/
+/iris dataset/
+/test_fingerprint/
+
+# Embedding & Cache folders
+/embeddings/
+/face_onnx_embeddings/
+/fingerprint_embeddings/
+/iris_embeddings/
+/audit_results/
+/evaluation_audit/
+/fg_evaluation_audit/
+/fingerprint_evaluation_audit/
+/socofing_evaluation_audit/
+/scratch/
+/failure_cases/
+
+# JVM / JRE Binaries
+/java_libs/jre-17/
+
+# Database & Cache files
+*.db
+multimodal_templates_cache.pkl
+
+# Stale result / generated data files
+*.csv
+*.json
+*.log
+hs_err_pid*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
