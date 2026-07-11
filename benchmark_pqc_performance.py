@@ -98,6 +98,11 @@ def main():
     print(f"Running benchmark with {NUM_RUNS} iterations per operation...")
     
     # --- 1. Key Generation Benchmark ---
+    # Warm up to eliminate cold start JIT outliers
+    for _ in range(5):
+        _ = pqc_helper.generate_kem_keypair()
+        _ = pqc_helper.generate_signing_keypair()
+        
     kem_keygen_times = []
     dsa_keygen_times = []
     
@@ -126,6 +131,12 @@ def main():
         print(f"Benchmarking modality: {modality}...")
         token = "token_benchmark_subject"
         
+        # Warm up transform to populate projection cache
+        if is_face:
+            _ = cancelable_transforms.biohash_face(raw_template, token)
+        elif is_iris:
+            _ = cancelable_transforms.transform_iris(raw_template[0], raw_template[1], token)
+            
         # Lists for enrollment steps
         t_transform = []
         t_serialize = []
@@ -267,13 +278,30 @@ def main():
     # --- Generate Visualizations ---
     fig, axes = plt.subplots(1, 2, figsize=(14, 6.5), facecolor='#ffffff')
     
-    # Plot 1: Key Pair Generation Latency Comparison
+    # Plot 1: Key Pair Generation Latency Comparison (Box Plot)
     labels_keygen = ['ML-KEM-768\n(Key Encapsulation)', 'ML-DSA-65\n(Digital Signature)']
-    means_keygen = [stats_kem_keygen["mean"], stats_dsa_keygen["mean"]]
-    errors_keygen = [stats_kem_keygen["std"], stats_dsa_keygen["std"]]
+    data_keygen = [np.array(kem_keygen_times) * 1000.0, np.array(dsa_keygen_times) * 1000.0]
     
-    bars0 = axes[0].bar(labels_keygen, means_keygen, yerr=errors_keygen, color=['#4f46e5', '#06b6d4'], 
-                        width=0.45, edgecolor='none', capsize=6, error_kw={'elinewidth': 1.8, 'ecolor': '#374151'})
+    boxplot_kwargs = dict(
+        patch_artist=True, widths=0.4,
+        showmeans=True, meanline=True,
+        boxprops=dict(facecolor='#4f46e5', color='#312e81', linewidth=1.5),
+        whiskerprops=dict(color='#4a5568', linewidth=1.5),
+        capprops=dict(color='#4a5568', linewidth=1.5),
+        medianprops=dict(color='#ef4444', linewidth=2.0),
+        flierprops=dict(marker='o', markerfacecolor='#e11d48', markeredgecolor='none', markersize=5),
+        meanprops=dict(color='#10b981', linestyle='--', linewidth=1.5)
+    )
+    try:
+        bp = axes[0].boxplot(data_keygen, tick_labels=labels_keygen, **boxplot_kwargs)
+    except TypeError:
+        bp = axes[0].boxplot(data_keygen, labels=labels_keygen, **boxplot_kwargs)
+        
+    colors = ['#4f46e5', '#06b6d4']
+    for patch, color in zip(bp['boxes'], colors):
+        patch.set_facecolor(color)
+        patch.set_edgecolor('none')
+        
     axes[0].set_ylabel('Execution Time (milliseconds)', fontsize=11, fontweight='semibold', color='#1f2937')
     axes[0].set_title('Asymmetric Cryptographic Key Generation Latency', fontsize=13, fontweight='bold', pad=15, color='#111827')
     axes[0].grid(axis='y', color='#e5e7eb', linestyle='--', linewidth=0.8, alpha=0.7)
@@ -283,11 +311,13 @@ def main():
     axes[0].spines['bottom'].set_color('#d1d5db')
     axes[0].tick_params(axis='both', colors='#374151', labelsize=10)
     
-    # Add values on top of bars
-    for bar in bars0:
-        yval = bar.get_height()
-        axes[0].text(bar.get_x() + bar.get_width()/2.0, yval + 0.05, f"{yval:.3f} ms", 
-                     ha='center', va='bottom', fontsize=10, fontweight='bold', color='#111827')
+    max_y = max(np.max(data_keygen[0]), np.max(data_keygen[1]))
+    axes[0].set_ylim(0.0, max_y * 1.35)
+    
+    for idx, (mean_val, med_val) in enumerate(zip([stats_kem_keygen["mean"], stats_dsa_keygen["mean"]], [stats_kem_keygen["median"], stats_dsa_keygen["median"]])):
+        val_max = np.max(data_keygen[idx])
+        axes[0].text(idx + 1, val_max + (max_y * 0.05), f"Mean: {mean_val:.3f} ms\nMedian: {med_val:.3f} ms",
+                     ha='center', va='bottom', fontsize=9, color='#1f2937')
         
     # Plot 2: Modality Pipeline Latency Breakdown
     modalities = ['Face', 'Iris', 'Fingerprint']
