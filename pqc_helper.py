@@ -2,12 +2,38 @@ import os
 from cryptography.hazmat.primitives.asymmetric import mlkem, mldsa
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
+KEY_FILE = "pqc_keys.bin"
+
+def _get_or_create_keys():
+    if os.path.exists(KEY_FILE):
+        try:
+            with open(KEY_FILE, "rb") as f:
+                data = f.read()
+            if len(data) == 96:
+                kem_seed = data[:64]
+                dsa_seed = data[64:]
+                kem_priv = mlkem.MLKEM768PrivateKey.from_seed_bytes(kem_seed)
+                dsa_priv = mldsa.MLDSA65PrivateKey.from_seed_bytes(dsa_seed)
+                return kem_priv, dsa_priv
+        except Exception as e:
+            print(f"Warning: Failed to load persistent keys from {KEY_FILE}: {e}. Regenerating.")
+            
+    # Generate new keys
+    kem_priv = mlkem.MLKEM768PrivateKey.generate()
+    dsa_priv = mldsa.MLDSA65PrivateKey.generate()
+    try:
+        with open(KEY_FILE, "wb") as f:
+            f.write(kem_priv.private_bytes_raw() + dsa_priv.private_bytes_raw())
+    except Exception as e:
+        print(f"Warning: Failed to save persistent keys to {KEY_FILE}: {e}")
+    return kem_priv, dsa_priv
+
 def generate_kem_keypair():
     """
-    Generates an ML-KEM-768 private and public key pair.
+    Generates or loads an ML-KEM-768 private and public key pair.
     """
-    priv = mlkem.MLKEM768PrivateKey.generate()
-    return priv, priv.public_key()
+    kem_priv, _ = _get_or_create_keys()
+    return kem_priv, kem_priv.public_key()
 
 def envelope_encrypt(plaintext: bytes, kem_public_key) -> dict:
     """
@@ -50,10 +76,10 @@ def envelope_decrypt(payload: dict, kem_private_key) -> bytes:
 
 def generate_signing_keypair():
     """
-    Generates an ML-DSA-65 private and public signing key pair.
+    Generates or loads an ML-DSA-65 private and public signing key pair.
     """
-    priv = mldsa.MLDSA65PrivateKey.generate()
-    return priv, priv.public_key()
+    _, dsa_priv = _get_or_create_keys()
+    return dsa_priv, dsa_priv.public_key()
 
 def get_payload_bytes(payload: dict) -> bytes:
     """

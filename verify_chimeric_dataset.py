@@ -1,11 +1,38 @@
 import os
+import hashlib
 import numpy as np
+import cv2
+
+def calculate_md5(filepath):
+    if not os.path.exists(filepath):
+        return None
+    hasher = hashlib.md5()
+    with open(filepath, 'rb') as f:
+        buf = f.read()
+        hasher.update(buf)
+    return hasher.hexdigest()
+
+def compare_fingerprints_pixel(p_gal, p_prb):
+    if not os.path.exists(p_gal) or not os.path.exists(p_prb):
+        return False
+    img_gal = cv2.imread(p_gal, cv2.IMREAD_GRAYSCALE)
+    img_prb = cv2.imread(p_prb, cv2.IMREAD_GRAYSCALE)
+    if img_gal is None or img_prb is None:
+        return False
+    
+    if img_gal.shape != img_prb.shape:
+        img_prb_resized = cv2.resize(img_prb, (img_gal.shape[1], img_gal.shape[0]))
+        diff = np.abs(img_gal.astype(float) - img_prb_resized.astype(float))
+    else:
+        diff = np.abs(img_gal.astype(float) - img_prb.astype(float))
+    
+    return np.mean(diff) < 3.0
 
 def verify_dataset():
-    print("Verifying Chimeric Dataset structure and face preprocessing invariants...")
+    print("Verifying Chimeric Dataset Noisy structure and asserting ZERO data leakage...")
     
-    train_dir = "Chimeric_Dataset/training"
-    test_dir = "Chimeric_Dataset/testing"
+    train_dir = "Chimeric_Dataset_Noisy/training"
+    test_dir = "Chimeric_Dataset_Noisy/testing"
     
     if not os.path.exists(train_dir):
         print("ERROR: Training directory does not exist!")
@@ -18,38 +45,10 @@ def verify_dataset():
     errors = 0
     warnings = 0
     
-    def check_npy_invariants(path):
-        """
-        Validates the .npy file against specifications:
-        - Shape Invariant: Exactly (3, 112, 112)
-        - Data Type Invariant: float32
-        - Value Bounding Invariant: min >= -1.0, max <= 1.0
-        """
-        nonlocal errors
-        try:
-            arr = np.load(path)
-            # 1. Shape check
-            if arr.shape != (3, 112, 112):
-                print(f"ERROR: {path} has invalid shape {arr.shape} (expected (3, 112, 112))")
-                errors += 1
-            # 2. Type check
-            if arr.dtype != np.float32:
-                print(f"ERROR: {path} has invalid type {arr.dtype} (expected float32)")
-                errors += 1
-            # 3. Value check
-            min_val = np.min(arr)
-            max_val = np.max(arr)
-            if min_val < -1.0 or max_val > 1.0:
-                print(f"ERROR: {path} has values out of bounds: min={min_val:.4f}, max={max_val:.4f} (expected [-1.0, 1.0])")
-                errors += 1
-        except Exception as e:
-            print(f"ERROR: Failed to load numpy array {path}: {e}")
-            errors += 1
-
     for i in range(1, 101):
         person = f"Person_{i:03d}"
         
-        # Verify training
+        # Verify training folder
         person_train_dir = os.path.join(train_dir, person)
         if not os.path.exists(person_train_dir):
             print(f"ERROR: {person} training folder missing!")
@@ -63,7 +62,7 @@ def verify_dataset():
                 print(f"ERROR: {person} training is missing {f}!")
                 errors += 1
                 
-        # Verify testing
+        # Verify testing folder
         person_test_dir = os.path.join(test_dir, person)
         if not os.path.exists(person_test_dir):
             print(f"ERROR: {person} testing folder missing!")
@@ -72,38 +71,57 @@ def verify_dataset():
             
         test_files = os.listdir(person_test_dir)
         
-        face_tests = [f for f in test_files if f.startswith("face ") and f.endswith(".jpg")]
-        iris_tests = [f for f in test_files if f.startswith("iris_right") and f.endswith(".jpg")]
-        finger_tests = [f for f in test_files if f.startswith("fingerprint_right_thumb") and f.endswith(".jpg")]
+        face_tests = [f for f in test_files if f.startswith("face_") and f.endswith(".jpg")]
+        iris_tests = [f for f in test_files if f.startswith("iris_R_") and f.endswith(".jpg")]
+        finger_tests = [f for f in test_files if f.startswith("fingerprint_") and f.endswith(".tif")]
         
-        if len(face_tests) < 2 or len(face_tests) > 3:
-            print(f"WARNING: {person} testing has {len(face_tests)} face JPEGs (expected 2-3)")
+        # Expected counts in Chimeric_Dataset_Noisy
+        if len(face_tests) != 14:
+            print(f"WARNING: {person} testing has {len(face_tests)} face JPEGs (expected 14)")
             warnings += 1
             
-        if len(iris_tests) < 2 or len(iris_tests) > 3:
-            print(f"WARNING: {person} testing has {len(iris_tests)} iris images (expected 2-3)")
-            warnings += 1
-        if len(finger_tests) < 2 or len(finger_tests) > 3:
-            print(f"WARNING: {person} testing has {len(finger_tests)} fingerprint images (expected 2-3)")
+        if len(iris_tests) != 5:
+            print(f"WARNING: {person} testing has {len(iris_tests)} iris images (expected 5)")
             warnings += 1
             
-        # Check naming format
-        for f in face_tests:
-            if not (f.endswith(".jpg") and " " in f):
-                print(f"ERROR: {person} face test file naming is invalid: {f}")
-                errors += 1
-        for f in iris_tests:
-            if not (f.endswith(".jpg") and " " not in f):
-                print(f"ERROR: {person} iris test file naming is invalid: {f}")
-                errors += 1
-        for f in finger_tests:
-            if not (f.endswith(".jpg") and " " not in f):
-                print(f"ERROR: {person} fingerprint test file naming is invalid: {f}")
-                errors += 1
+        if len(finger_tests) not in [7, 8]:
+            print(f"WARNING: {person} testing has {len(finger_tests)} fingerprint images (expected 7 or 8 after leakage fix)")
+            warnings += 1
+            
+        # 1. Assert Face Leakage (MD5 hash match against the actual face gallery used: face_06.jpg)
+        gal_face_path = os.path.join(person_test_dir, "face_06.jpg")
+        gal_face_hash = calculate_md5(gal_face_path)
+        if gal_face_hash is not None:
+            for f in face_tests:
+                if f == "face_06.jpg":
+                    continue
+                p_f = os.path.join(person_test_dir, f)
+                if calculate_md5(p_f) == gal_face_hash:
+                    print(f"ERROR: DATA LEAKAGE: Face probe {f} is byte-identical to gallery face_06.jpg for {person}!")
+                    errors += 1
+                    
+        # 2. Assert Iris Leakage (MD5 hash match)
+        gal_iris_path = os.path.join(person_train_dir, "iris_right.jpg")
+        gal_iris_hash = calculate_md5(gal_iris_path)
+        if gal_iris_hash is not None:
+            for f in iris_tests:
+                p_i = os.path.join(person_test_dir, f)
+                if calculate_md5(p_i) == gal_iris_hash:
+                    print(f"ERROR: DATA LEAKAGE: Iris probe {f} is byte-identical to gallery iris_right.jpg for {person}!")
+                    errors += 1
+                    
+        # 3. Assert Fingerprint Leakage (Decoded pixel comparison)
+        gal_fp_path = os.path.join(person_train_dir, "fingerprint_right_thumb.jpg")
+        if os.path.exists(gal_fp_path):
+            for f in finger_tests:
+                p_fp = os.path.join(person_test_dir, f)
+                if compare_fingerprints_pixel(gal_fp_path, p_fp):
+                    print(f"ERROR: DATA LEAKAGE: Fingerprint probe {f} is pixel-identical to gallery fingerprint_right_thumb.jpg for {person}!")
+                    errors += 1
  
     # Verify separate folders
     separate_folders = {
-        "Used_Faces": 400, # 100 training JPEGs + 300 testing JPEGs = 400 total
+        "Used_Faces": 400,
         "Used_Irises": 400,
         "Used_Fingerprints": 400
     }

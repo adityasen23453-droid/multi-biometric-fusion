@@ -1,0 +1,8 @@
+Generated Forensic Figures:
+1. Score Distribution: forensic_1_score_distribution.png
+2. FAR/FRR Sweep: forensic_2_far_frr_sweep.png
+3. DET Curve: forensic_3_det_curve.png
+4. ROC Curve: forensic_4_roc_curve.png
+5. Confusion Matrix: forensic_5_confusion_matrix.png
+6. Similarity Heatmap: forensic_6_similarity_heatmap.png
+7. Score Boxplot: forensic_7_score_boxplot.png

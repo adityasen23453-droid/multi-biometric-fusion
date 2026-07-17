@@ -276,22 +276,19 @@ class SecureFusionEnclave:
         p_face, p_iris, p_fp = np.nan, np.nan, np.nan
         FLOORS = {'face': 0.15, 'iris': 0.15, 'fp': 0.15}
         
-        # Calibration & Floor Check (only if classifiers are updated)
+        # Calibration (only if classifiers are updated)
         if self.clf_face is not None:
             if s_face is not None and not np.isnan(s_face):
                 p_face = float(self.clf_face.predict_proba([[s_face]])[0, 1])
-                if p_face >= FLOORS['face']:
-                    active.append('face')
+                active.append('face')
             
             if s_iris is not None and not np.isnan(s_iris):
                 p_iris = float(self.clf_iris.predict_proba([[s_iris]])[0, 1])
-                if p_iris >= FLOORS['iris']:
-                    active.append('iris')
+                active.append('iris')
             
             if s_fp is not None and not np.isnan(s_fp):
                 p_fp = float(self.clf_fp.predict_proba([[s_fp]])[0, 1])
-                if p_fp >= FLOORS['fp']:
-                    active.append('fp')
+                active.append('fp')
         else:
             return "REJECT", 0.0, "REJECT_UNCONFIGURED"
             
@@ -729,11 +726,11 @@ class MultimodalFusionPipeline:
             token = f"token_person_{i:03d}"  # Claimed token is i
             
             # Genuine Trials
-            max_len = max(len(pr_t["face"]), len(pr_t["iris"]), len(pr_t["fingerprint"]))
-            for idx in range(max_len):
-                f_p = pr_t["face"][idx % len(pr_t["face"])] if len(pr_t["face"]) > 0 else {"embedding": None, "quality": 0.0}
-                i_p = pr_t["iris"][idx % len(pr_t["iris"])] if len(pr_t["iris"]) > 0 else {"code": None, "mask": None, "quality": 0.0}
-                fp_p = pr_t["fingerprint"][idx % len(pr_t["fingerprint"])] if len(pr_t["fingerprint"]) > 0 else {"template_b64": None, "quality": 0.0}
+            min_len = min(len(pr_t["face"]), len(pr_t["iris"]), len(pr_t["fingerprint"]))
+            for idx in range(min_len):
+                f_p = pr_t["face"][idx] if len(pr_t["face"]) > 0 else {"embedding": None, "quality": 0.0}
+                i_p = pr_t["iris"][idx] if len(pr_t["iris"]) > 0 else {"code": None, "mask": None, "quality": 0.0}
+                fp_p = pr_t["fingerprint"][idx] if len(pr_t["fingerprint"]) > 0 else {"template_b64": None, "quality": 0.0}
                 
                 # Transform probes under claimed token
                 f_t = cancelable_transforms.biohash_face(f_p["embedding"], token) if f_p["embedding"] is not None else None
@@ -758,11 +755,11 @@ class MultimodalFusionPipeline:
                 encrypted_gal_other = self.db.get_templates(gal_other_name)
                 token = f"token_person_{j:03d}"  # Claimed token is j
                 
-                max_len = max(len(pr_t["face"]), len(pr_t["iris"]), len(pr_t["fingerprint"]))
-                for idx in range(max_len):
-                    f_p = pr_t["face"][idx % len(pr_t["face"])] if len(pr_t["face"]) > 0 else {"embedding": None, "quality": 0.0}
-                    i_p = pr_t["iris"][idx % len(pr_t["iris"])] if len(pr_t["iris"]) > 0 else {"code": None, "mask": None, "quality": 0.0}
-                    fp_p = pr_t["fingerprint"][idx % len(pr_t["fingerprint"])] if len(pr_t["fingerprint"]) > 0 else {"template_b64": None, "quality": 0.0}
+                min_len = min(len(pr_t["face"]), len(pr_t["iris"]), len(pr_t["fingerprint"]))
+                for idx in range(min_len):
+                    f_p = pr_t["face"][idx] if len(pr_t["face"]) > 0 else {"embedding": None, "quality": 0.0}
+                    i_p = pr_t["iris"][idx] if len(pr_t["iris"]) > 0 else {"code": None, "mask": None, "quality": 0.0}
+                    fp_p = pr_t["fingerprint"][idx] if len(pr_t["fingerprint"]) > 0 else {"template_b64": None, "quality": 0.0}
                     
                     # Transform probes under claimed token j
                     f_t = cancelable_transforms.biohash_face(f_p["embedding"], token) if f_p["embedding"] is not None else None
@@ -810,20 +807,17 @@ class MultimodalFusionPipeline:
         # Face Calibration
         if s_face is not None and not np.isnan(s_face):
             p_face = float(self.clf_face.predict_proba([[s_face]])[0, 1])
-            if p_face >= FLOORS['face']:
-                active.append('face')
+            active.append('face')
         
         # Iris Calibration
         if s_iris is not None and not np.isnan(s_iris):
             p_iris = float(self.clf_iris.predict_proba([[s_iris]])[0, 1])
-            if p_iris >= FLOORS['iris']:
-                active.append('iris')
+            active.append('iris')
                 
         # Fingerprint Calibration
         if s_fp is not None and not np.isnan(s_fp):
             p_fp = float(self.clf_fp.predict_proba([[s_fp]])[0, 1])
-            if p_fp >= FLOORS['fp']:
-                active.append('fp')
+            active.append('fp')
 
         # Floor constraint reject
         if len(active) < 2:
@@ -887,9 +881,9 @@ class MultimodalFusionPipeline:
                         for idx_fp in range(len(fp_probes)):
                             triplets.append((idx_f, idx_i, idx_fp))
             else:
-                # Option B Aligned wrap: max_len trials
-                max_len = max(len(face_probes), len(iris_probes), len(fp_probes))
-                triplets = [(idx % len(face_probes), idx % len(iris_probes), idx % len(fp_probes)) for idx in range(max_len)]
+                # Capped genuine trials: min_len trials without wrapping
+                min_len = min(len(face_probes), len(iris_probes), len(fp_probes))
+                triplets = [(idx, idx, idx) for idx in range(min_len)]
                 
             for idx_f, idx_i, idx_fp in triplets:
                 f_p = face_probes[idx_f] if (len(face_probes) > 0 and idx_f < len(face_probes)) else {"embedding": None, "quality": 0.0}

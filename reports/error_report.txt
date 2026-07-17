@@ -1,0 +1,78 @@
+
+======================================================
+  QUALITATIVE ERROR REPORT: FACE
+======================================================
+
+[TOP 5 FALSE REJECTS]
+  1. Subject: Person_065 | Sim Score: 0.000000 | Img: face_12.jpg
+
+[TOP 5 FALSE ACCEPTS]
+  1. Gallery: Person_098 vs Probe: Person_026 | Sim Score: 0.296341 | Img: face_8.jpg
+  2. Gallery: Person_026 vs Probe: Person_098 | Sim Score: 0.289829 | Img: face_1.jpg
+  3. Gallery: Person_026 vs Probe: Person_098 | Sim Score: 0.283245 | Img: face_5.jpg
+  4. Gallery: Person_028 vs Probe: Person_096 | Sim Score: 0.275855 | Img: face_0.jpg
+  5. Gallery: Person_005 vs Probe: Person_006 | Sim Score: 0.260632 | Img: face_7.jpg
+
+======================================================
+  QUALITATIVE ERROR REPORT: IRIS
+======================================================
+
+[TOP 5 FALSE REJECTS]
+  1. Subject: Person_005 | Sim Score: 0.325972 | Img: iris_3.jpg
+
+[TOP 5 FALSE ACCEPTS]
+  1. Gallery: Person_030 vs Probe: Person_012 | Sim Score: 0.424290 | Img: iris_2.jpg
+  2. Gallery: Person_030 vs Probe: Person_012 | Sim Score: 0.411617 | Img: iris_1.jpg
+  3. Gallery: Person_036 vs Probe: Person_089 | Sim Score: 0.391282 | Img: iris_2.jpg
+  4. Gallery: Person_072 vs Probe: Person_005 | Sim Score: 0.383366 | Img: iris_3.jpg
+  5. Gallery: Person_065 vs Probe: Person_058 | Sim Score: 0.379830 | Img: iris_4.jpg
+
+======================================================
+  QUALITATIVE ERROR REPORT: FINGERPRINT
+======================================================
+
+[TOP 5 FALSE REJECTS]
+  1. Subject: Person_006 | Sim Score: 0.000000 | Img: fingerprint_7.jpg
+  2. Subject: Person_021 | Sim Score: 0.000000 | Img: fingerprint_7.jpg
+  3. Subject: Person_028 | Sim Score: 0.000000 | Img: fingerprint_7.jpg
+  4. Subject: Person_078 | Sim Score: 0.000000 | Img: fingerprint_7.jpg
+  5. Subject: Person_085 | Sim Score: 0.000000 | Img: fingerprint_7.jpg
+
+[TOP 5 FALSE ACCEPTS]
+  1. Gallery: Person_014 vs Probe: Person_090 | Sim Score: 0.890632 | Img: fingerprint_2.jpg
+  2. Gallery: Person_014 vs Probe: Person_090 | Sim Score: 0.885204 | Img: fingerprint_0.jpg
+  3. Gallery: Person_014 vs Probe: Person_036 | Sim Score: 0.879673 | Img: fingerprint_5.jpg
+  4. Gallery: Person_090 vs Probe: Person_036 | Sim Score: 0.878790 | Img: fingerprint_3.jpg
+  5. Gallery: Person_090 vs Probe: Person_036 | Sim Score: 0.877714 | Img: fingerprint_5.jpg
+
+======================================================
+  QUALITATIVE ERROR REPORT: FUSION MODE A
+======================================================
+
+[TOP 5 FALSE REJECTS]
+
+[TOP 5 FALSE ACCEPTS]
+
+======================================================
+  QUALITATIVE ERROR REPORT: FUSION MODE B
+======================================================
+
+[TOP 5 FALSE REJECTS]
+
+[TOP 5 FALSE ACCEPTS]
+
+======================================================
+  QUALITATIVE ERROR REPORT: FUSION MODE C
+======================================================
+
+[TOP 5 FALSE REJECTS]
+
+[TOP 5 FALSE ACCEPTS]
+
+======================================================
+  QUALITATIVE ERROR REPORT: FUSION MODE D
+======================================================
+
+[TOP 5 FALSE REJECTS]
+
+[TOP 5 FALSE ACCEPTS]
