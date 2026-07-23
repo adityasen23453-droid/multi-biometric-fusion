@@ -682,21 +682,21 @@ class MultimodalFusionPipeline:
         # Face
         X_face = np.concatenate([raw_face_genuine, raw_face_impostor]).reshape(-1, 1)
         y_face = np.concatenate([np.ones(len(raw_face_genuine)), np.zeros(len(raw_face_impostor))])
-        self.clf_face = LogisticRegression(solver='liblinear')
+        self.clf_face = LogisticRegression(solver='liblinear', class_weight='balanced')
         self.clf_face.fit(X_face, y_face)
         print(f"Face Calibration Fit: coef = {self.clf_face.coef_[0][0]:.4f}, intercept = {self.clf_face.intercept_[0]:.4f}")
         
         # Iris (Input is Similarity: 1 - HD)
         X_iris = np.concatenate([raw_iris_genuine, raw_iris_impostor]).reshape(-1, 1)
         y_iris = np.concatenate([np.ones(len(raw_iris_genuine)), np.zeros(len(raw_iris_impostor))])
-        self.clf_iris = LogisticRegression(solver='liblinear')
+        self.clf_iris = LogisticRegression(solver='liblinear', class_weight='balanced')
         self.clf_iris.fit(X_iris, y_iris)
         print(f"Iris Calibration Fit: coef = {self.clf_iris.coef_[0][0]:.4f}, intercept = {self.clf_iris.intercept_[0]:.4f}")
         
         # Fingerprint
         X_fp = np.concatenate([raw_fp_genuine, raw_fp_impostor]).reshape(-1, 1)
         y_fp = np.concatenate([np.ones(len(raw_fp_genuine)), np.zeros(len(raw_fp_impostor))])
-        self.clf_fp = LogisticRegression(solver='liblinear')
+        self.clf_fp = LogisticRegression(solver='liblinear', class_weight='balanced')
         self.clf_fp.fit(X_fp, y_fp)
         print(f"Fingerprint Calibration Fit: coef = {self.clf_fp.coef_[0][0]:.4f}, intercept = {self.clf_fp.intercept_[0]:.4f}")
 

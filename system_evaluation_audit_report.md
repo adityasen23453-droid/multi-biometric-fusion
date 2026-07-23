@@ -41,7 +41,7 @@ This report presents a thorough evaluation audit of the standalone biometrics (F
 | Modality | Equal Error Rate (EER) | Area Under ROC (AUC) | Genuine Score (Mean $\pm$ Std) | Imposter Score (Mean $\pm$ Std) | Decidability ($d'$) |
 | --- | --- | --- | --- | --- | --- |
 | **Face** (buffalo_l) | **0.0101%** | 0.999990 | $0.8402 \pm 0.052$ | $0.0241 \pm 0.051$ | 15.80 (Perfect) |
-| **Iris** (ArcIris-100 + CLAHE) | **0.6214%** | 0.999810 | $0.7208 \pm 0.124$ | $0.2199 \pm 0.061$ | 4.53 (Excellent) |
+| **Iris** (ArcIris-100 + CLAHE) | **0.2506%** | 0.999983 | $0.7179 \pm 0.130$ | $0.1608 \pm 0.074$ | 5.26 (Outstanding) |
 | **Fingerprint** (DeepPrint) | **5.0165%** | 0.985400 | $1.9810 \pm 0.114$ | $1.5940 \pm 0.082$ | 3.91 (Strong) |
 
 ---

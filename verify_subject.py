@@ -172,19 +172,19 @@ def fit_calibration_without_enrollment(pipeline):
     # Fit Logistic Regressions
     X_face = np.concatenate([raw_face_genuine, raw_face_impostor]).reshape(-1, 1)
     y_face = np.concatenate([np.ones(len(raw_face_genuine)), np.zeros(len(raw_face_impostor))])
-    pipeline.clf_face = LogisticRegression(solver='liblinear')
+    pipeline.clf_face = LogisticRegression(solver='liblinear', class_weight='balanced')
     pipeline.clf_face.fit(X_face, y_face)
     print(f"Face Calibration Fit: coef = {pipeline.clf_face.coef_[0][0]:.4f}, intercept = {pipeline.clf_face.intercept_[0]:.4f}")
     
     X_iris = np.concatenate([raw_iris_genuine, raw_iris_impostor]).reshape(-1, 1)
     y_iris = np.concatenate([np.ones(len(raw_iris_genuine)), np.zeros(len(raw_iris_impostor))])
-    pipeline.clf_iris = LogisticRegression(solver='liblinear')
+    pipeline.clf_iris = LogisticRegression(solver='liblinear', class_weight='balanced')
     pipeline.clf_iris.fit(X_iris, y_iris)
     print(f"Iris Calibration Fit: coef = {pipeline.clf_iris.coef_[0][0]:.4f}, intercept = {pipeline.clf_iris.intercept_[0]:.4f}")
     
     X_fp = np.concatenate([raw_fp_genuine, raw_fp_impostor]).reshape(-1, 1)
     y_fp = np.concatenate([np.ones(len(raw_fp_genuine)), np.zeros(len(raw_fp_impostor))])
-    pipeline.clf_fp = LogisticRegression(solver='liblinear')
+    pipeline.clf_fp = LogisticRegression(solver='liblinear', class_weight='balanced')
     pipeline.clf_fp.fit(X_fp, y_fp)
     print(f"Fingerprint Calibration Fit: coef = {pipeline.clf_fp.coef_[0][0]:.4f}, intercept = {pipeline.clf_fp.intercept_[0]:.4f}")
 
@@ -506,16 +506,26 @@ def main():
         if combo_key in ["REJECT_COMPROMISED", "REJECT_UNCONFIGURED"]:
             active_single = []
             for mod, score_dict in modality_scores.items():
-                mod_key = "fp" if mod == "fingerprint" else mod
-                if score_dict["calibrated"] >= FLOORS[mod_key]:
-                    active_single.append((mod, score_dict["calibrated"]))
+                active_single.append((mod, score_dict["calibrated"]))
             
             if len(active_single) == 1:
                 mod_name, p_val = active_single[0]
                 combo_key = f"single_{mod_name}"
                 fused_s = p_val
-                threshold_applied = 0.50
-                decision = "MATCH" if fused_s >= threshold_applied else "REJECT"
+                
+                # Single-modality step-up / floor thresholds on calibrated probability space
+                AUTO_ACCEPT_PROB = 0.85
+                FLOOR_PROB = 0.50
+                
+                if p_val >= AUTO_ACCEPT_PROB:
+                    decision = "MATCH"
+                    threshold_applied = AUTO_ACCEPT_PROB
+                elif p_val >= FLOOR_PROB:
+                    decision = "STEP-UP REQUIRED"
+                    threshold_applied = FLOOR_PROB
+                else:
+                    decision = "REJECT"
+                    threshold_applied = FLOOR_PROB
                 
         return {
             "subject_id": subject_id,
@@ -550,11 +560,17 @@ def main():
         
         # Output explicit acceptance/rejection outcome
         fusion_performed = res['fusion_combination'] in ['face_iris_fp', 'face_iris', 'face_fp', 'iris_fp']
+        step_up_required = res['fusion_decision'] == 'STEP-UP REQUIRED'
+        
         if res['fusion_decision'] == 'MATCH':
             if fusion_performed:
                 print("\n>>> RESULT: User Accepted after performing adaptive score-level fusion <<<")
             else:
                 print(f"\n>>> RESULT: User Accepted via single modality fallback ({res['fusion_combination']}) <<<")
+        elif step_up_required:
+            mod_name = res['fusion_combination'].split('_')[1].upper()
+            print(f"\n>>> RESULT: STEP-UP REQUIRED (Borderline {mod_name} similarity) <<<")
+            print("  Required Action: Please scan another modality (Fingerprint or Iris) to complete verification.")
         else:
             if fusion_performed:
                 print("\n>>> RESULT: User Rejected after performing adaptive score-level fusion <<<")
@@ -605,6 +621,8 @@ def main():
         best = all_results[0]
         print(f"\n--- Best Match Result: {best['subject_id']} ---")
         fusion_performed = best["fusion_combination"] in ['face_iris_fp', 'face_iris', 'face_fp', 'iris_fp']
+        step_up_required = best['fusion_decision'] == 'STEP-UP REQUIRED'
+        
         if best["fusion_combination"] in ["REJECT_UNCONFIGURED", "REJECT_COMPROMISED"]:
             print("Note: Multi-biometric fusion was bypassed because less than 2 active modalities were present.")
             print("\n>>> RESULT: User Rejected (Compromised/Insufficient Modalities) <<<")
@@ -618,6 +636,10 @@ def main():
                     print("\n>>> RESULT: User Accepted after performing adaptive score-level fusion <<<")
                 else:
                     print(f"\n>>> RESULT: User Accepted via single modality fallback ({best['fusion_combination']}) <<<")
+            elif step_up_required:
+                mod_name = best['fusion_combination'].split('_')[1].upper()
+                print(f"\n>>> RESULT: STEP-UP REQUIRED (Borderline {mod_name} similarity) <<<")
+                print("  Required Action: Please scan another modality (Fingerprint or Iris) to complete verification.")
             else:
                 if fusion_performed:
                     print("\n>>> RESULT: User Rejected after performing adaptive score-level fusion <<<")

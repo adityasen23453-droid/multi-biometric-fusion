@@ -23,19 +23,19 @@ class BiometricFusion:
     def calibrate(self, calib_scores):
         """Fits Platt scaling classifiers on calibration scores."""
         # calib_scores is {"face": (scores, labels), "iris": ..., "fp": ...}
-        self.clf_face = LogisticRegression(solver='liblinear')
+        self.clf_face = LogisticRegression(solver='liblinear', class_weight='balanced')
         X_face = np.array(calib_scores["face"][0]).reshape(-1, 1)
         y_face = np.array(calib_scores["face"][1])
         if len(np.unique(y_face)) > 1:
             self.clf_face.fit(X_face, y_face)
             
-        self.clf_iris = LogisticRegression(solver='liblinear')
+        self.clf_iris = LogisticRegression(solver='liblinear', class_weight='balanced')
         X_iris = np.array(calib_scores["iris"][0]).reshape(-1, 1)
         y_iris = np.array(calib_scores["iris"][1])
         if len(np.unique(y_iris)) > 1:
             self.clf_iris.fit(X_iris, y_iris)
             
-        self.clf_fp = LogisticRegression(solver='liblinear')
+        self.clf_fp = LogisticRegression(solver='liblinear', class_weight='balanced')
         X_fp = np.array(calib_scores["fp"][0]).reshape(-1, 1)
         y_fp = np.array(calib_scores["fp"][1])
         if len(np.unique(y_fp)) > 1:

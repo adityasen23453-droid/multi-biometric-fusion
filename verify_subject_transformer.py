@@ -194,6 +194,48 @@ def calibrate_score(raw_score, threshold=0.00015):
         val = target_threshold + (1.0 - target_threshold) * ((raw_score - threshold) / (1.0 - threshold))
     return float(np.clip(val, 0.0, 1.0))
 
+def load_gallery_from_sqlite(db_path="transformer_biometrics_encrypted.db"):
+    import sqlite3
+    import pqc_helper
+    
+    if not os.path.exists(db_path):
+        raise FileNotFoundError(f"Missing encrypted SQLite database: {db_path}")
+        
+    kem_priv, _ = pqc_helper.generate_kem_keypair()
+    _, dsa_pub = pqc_helper.generate_signing_keypair()
+    
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+    cursor.execute("SELECT user_id, modality, kem_ciphertext, nonce, ciphertext, signature, quality_score FROM transformer_biometric_templates")
+    rows = cursor.fetchall()
+    conn.close()
+    
+    gallery = {}
+    for user_id, modality, kem_ct, nonce, ct, sig, quality in rows:
+        subj_num = int(user_id.split("_")[1])
+        if subj_num not in gallery:
+            gallery[subj_num] = {"face": {}, "iris": {}, "fingerprint": {}}
+            
+        payload = {
+            "kem_ciphertext": kem_ct,
+            "nonce": nonce,
+            "ciphertext": ct
+        }
+        
+        # Verify ML-DSA-65 signature
+        if not pqc_helper.verify_payload(payload, sig, dsa_pub):
+            raise ValueError(f"SECURITY TAMPER ERROR: ML-DSA-65 signature verification failed for {user_id} {modality}!")
+            
+        # Decrypt payload using ML-KEM-768 / AES-256-GCM
+        emb_bytes = pqc_helper.envelope_decrypt(payload, kem_priv)
+        emb = pickle.loads(emb_bytes)
+        
+        gallery[subj_num][modality] = {
+            "embedding": emb,
+            "quality": quality
+        }
+    return gallery
+
 def main():
     parser = argparse.ArgumentParser(description="Cross-Transformer Verification CLI")
     parser.add_argument("--face", type=str, help="Path to query Face image (JPG/PNG)")
@@ -214,6 +256,7 @@ def main():
         
     cache_path = "transformer_templates_cache.pkl"
     weights_path = "transformer_model.pt"
+    db_path = "transformer_biometrics_encrypted.db"
     
     if not os.path.exists(cache_path):
         sys.exit(f"ERROR: Cache {cache_path} not found. Run extract_transformer_embeddings.py first.")
@@ -226,10 +269,15 @@ def main():
         model = train_and_save_weights(cache_path, weights_path)
     model.eval()
     
-    # Ingest Gallery
+    # Ingest Gallery directly from Encrypted SQLite Database
+    print(f"\nIngesting & Decrypting Gallery Envelopes from SQLite DB ({db_path})...")
+    gallery = load_gallery_from_sqlite(db_path)
+    print(f"Successfully loaded and verified {len(gallery)} gallery subjects from encrypted SQLite storage.")
+    
+    # Load Cache Data (Only for Probe Queries if --subject_id is passed)
     with open(cache_path, "rb") as f:
         cache_data = pickle.load(f)
-    gallery = cache_data["gallery"]
+
     
     # Get Query Biometrics (Either from raw extraction or cache)
     query = {"face": None, "iris": None, "fingerprint": None}
@@ -491,15 +539,16 @@ def main():
                     violations.append("Fingerprint")
                     
                 calibrated_score = calibrate_score(score, threshold=0.00015)
+                override_score = calibrated_score
                 if len(violations) > 0:
                     if len(violations) == 1:
-                        calibrated_score = 0.450000
+                        override_score = 0.450000
                     elif len(violations) == 2:
-                        calibrated_score = 0.150000
+                        override_score = 0.150000
                     else:
-                        calibrated_score = 0.050000
+                        override_score = 0.050000
                         
-                results.append((subj_id, calibrated_score, active, sims, violations))
+                results.append((subj_id, override_score, calibrated_score, active, sims, violations))
                 
         results.sort(key=lambda x: x[1], reverse=True)
         
@@ -508,8 +557,8 @@ def main():
         print("==========================================================================================")
         print(f"{'Rank':<5} | {'Subject ID':<10} | {'Fusion Score':<12} | {'Face Cos':<10} | {'Iris Cos':<10} | {'FP Cos':<10} | {'Decision':<10}")
         print("-" * 90)
-        for rank, (subj_id, score, active, sims, violations) in enumerate(results[:5], 1):
-            is_accept = score >= args.threshold
+        for rank, (subj_id, override_score, actual_score, active, sims, violations) in enumerate(results[:5], 1):
+            is_accept = override_score >= args.threshold
             decision = "ACCEPT" if is_accept else "REJECT"
             
             # Label as REJECT (OVR) if gatekeeper override was triggered
@@ -518,7 +567,7 @@ def main():
             face_cos_str = f"{sims[0]:.4f}" if "Face" in active else "N/A"
             iris_cos_str = f"{sims[1]:.4f}" if "Iris" in active else "N/A"
             fp_cos_str = f"{sims[2]:.4f}" if "Fingerprint" in active else "N/A"
-            print(f"{rank:<5} | {subj_id:<10} | {score:<12.6f} | {face_cos_str:<10} | {iris_cos_str:<10} | {fp_cos_str:<10} | {decision_str:<10}")
+            print(f"{rank:<5} | {subj_id:<10} | {actual_score:<12.6f} | {face_cos_str:<10} | {iris_cos_str:<10} | {fp_cos_str:<10} | {decision_str:<10}")
         print("==========================================================================================")
 
 if __name__ == "__main__":

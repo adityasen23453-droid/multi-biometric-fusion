@@ -17,7 +17,6 @@ __pycache__/
 *.h5
 /models/
 
-
 # Libraries & Archives
 *.jar
 *.zip
@@ -25,6 +24,7 @@ __pycache__/
 *.gz
 *.rar
 *.7z
+*.docx
 
 # Generated Plots & HTML files
 *.png
@@ -59,15 +59,19 @@ __pycache__/
 /fg_evaluation_audit/
 /fingerprint_evaluation_audit/
 /socofing_evaluation_audit/
+/face_evaluation_audit/
+/iris_evaluation_audit/
+/Arc iris/
 /scratch/
 /failure_cases/
 
 # JVM / JRE Binaries
-/java_libs/jre-17/
+/java_libs/
 
 # Database & Cache files
 *.db
 multimodal_templates_cache.pkl
+transformer_templates_cache.pkl
 
 # Stale result / generated data files
 *.csv
@@ -80,3 +84,4 @@ hs_err_pid*.log
 .idea/
 .DS_Store
 Thumbs.db
+

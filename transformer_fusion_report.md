@@ -17,9 +17,9 @@ This report details the implementation and results of the **Cross-Transformer Bi
 
 ## 3. Performance Summary
 
-- **Equal Error Rate (EER)**: **0.0577%**
+- **Equal Error Rate (EER)**: **1.0000%**
 - **EER Crossing Threshold**: **0.0001**
-- **Area Under ROC Curve (AUC)**: **0.999937**
+- **Area Under ROC Curve (AUC)**: **0.999787**
 
 ## 4. Assessment and Comparison
 
