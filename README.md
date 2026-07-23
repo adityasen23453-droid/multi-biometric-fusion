@@ -130,6 +130,22 @@ $$w_m = \frac{Q_m}{\sum_{k \in \text{active}} Q_k}$$
 
 Scores falling below the $0.15$ match probability floor are invalidated. If fewer than 2 modalities remain valid, the transaction is rejected automatically (`REJECT_COMPROMISED`). Dynamic operating thresholds for combinations (`face_iris_fp`, `face_iris`, `face_fp`, `iris_fp`) are optimized on calibration subjects to target $\text{FAR} = 0.1\%$.
 
+#### Visualizations & Performance Metrics:
+<p align="center">
+  <img src="docs/images/score_level_roc_comparison.png" alt="Score-Level ROC Curve Comparison" width="48%">
+  <img src="docs/images/score_level_distributions.png" alt="Score-Level Fused Score Probability Distributions" width="48%">
+</p>
+<p align="center">
+  <em>Figure 1: (Left) ROC Curves for individual fused modality combinations in Score-Level Fusion. (Right) Overlapping Genuine vs. Impostor probability score distributions in posterior match space.</em>
+</p>
+
+<p align="center">
+  <img src="docs/images/score_level_similarity_heatmap.png" alt="Score-Level Similarity Matrix Heatmap" width="70%">
+</p>
+<p align="center">
+  <em>Figure 2: Score-Level Multimodal Similarity Matrix Heatmap across subjects.</em>
+</p>
+
 ---
 
 ### 2. Deep Cross-Transformer Fusion Engine
@@ -148,6 +164,22 @@ The Cross-Transformer fusion engine ([transformer_fusion_pipeline.py](file:///d:
    A linear classifier maps $\mathbf{f}_{\text{fused}}$ through a sigmoid function to output the final match score $S_{\text{transformer}} \in [0, 1]$.
 6. **Modality Dropout Training:**
    During training, modalities are randomly dropped (Face: 40%, Iris: 15%, Fingerprint: 15%), ensuring the model remains accurate even when sensors are unavailable.
+
+#### Visualizations & Performance Metrics:
+<p align="center">
+  <img src="docs/images/cross_transformer_roc_comparison.png" alt="Cross-Transformer Combination ROC Comparison" width="48%">
+  <img src="docs/images/transformer_score_distributions.png" alt="Cross-Transformer Fused Score Distributions" width="48%">
+</p>
+<p align="center">
+  <em>Figure 3: (Left) Comparative ROC Curves for Cross-Transformer across modality combinations (face_iris_fp, face_iris, iris_fp, face_fp). (Right) Extreme separation between genuine (blue) and impostor (red) scores under tri-stream Transformer fusion.</em>
+</p>
+
+<p align="center">
+  <img src="docs/images/transformer_confusion_matrix.png" alt="Cross-Transformer 1:N Identification Confusion Matrix" width="60%">
+</p>
+<p align="center">
+  <em>Figure 4: Diagonal 1:N Closed-Set Identification Confusion Matrix Heatmap for Tri-Stream Cross-Transformer Fusion (100.00% Rank-1 Accuracy).</em>
+</p>
 
 ---
 
@@ -187,6 +219,15 @@ Evaluations conducted on **100 chimeric subjects** (60 calibration / 40 testing 
 
 ### Cryptographic Latency & Storage Benchmarks
 
+<p align="center">
+  <img src="docs/images/pqc_key_generation_latency.png" alt="PQC Key Generation Latency" width="32%">
+  <img src="docs/images/biometric_cryptographic_pipeline_latency.png" alt="Biometric & Cryptographic Pipeline Latency Breakdown" width="32%">
+  <img src="docs/images/storage_expansion_ratio.png" alt="Storage Footprint Expansion Ratio" width="32%">
+</p>
+<p align="center">
+  <em>Figure 5: (Left) Asymmetric PQC Key Pair Generation Latencies (ML-KEM-768 & ML-DSA-65). (Center) End-to-End Ingestion Pipeline Latency breakdown showing warm BioHash projection cache speedup. (Right) Cryptographic Storage Expansion Ratios per modality.</em>
+</p>
+
 - **PQC Key Generation:** ML-KEM-768 ~0.22 ms | ML-DSA-65 ~0.20 ms.
 - **Cancelable BioHash Transform:** Cold-start ~45.2 ms $\to$ **Warm-cached 0.04 ms** (**950x+ speedup**).
 - **Enclave Cryptography Envelope Wrap:** ~1.0 ms (KEM encapsulation + DSA signing).
@@ -200,6 +241,7 @@ Evaluations conducted on **100 chimeric subjects** (60 calibration / 40 testing 
 ## 📁 Repository Structure
 
 ```
+├── docs/images/                             # Tracked Performance Visualizations & Diagrams
 ├── multimodal_fusion_pipeline.py            # Adaptive Score-Level Fusion Pipeline & Calibrator
 ├── transformer_fusion_pipeline.py           # Deep Cross-Transformer Fusion Model & Pipeline
 ├── run_cross_transformer_combination_audits.py # Forensic Audit Suite & PDF Generator for Cross-Transformer

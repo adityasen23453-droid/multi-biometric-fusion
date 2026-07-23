@@ -34,6 +34,8 @@ __pycache__/
 *.svg
 *.html
 *.pdf
+!docs/images/*.png
+
 
 # Datasets
 /Chimeric_Dataset/
