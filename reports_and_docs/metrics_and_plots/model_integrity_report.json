@@ -1,0 +1,12 @@
+{
+    "circle_segmentation_model": {
+        "path": "UNet++ (HuggingFace)",
+        "size_bytes": 0,
+        "md5": "N/A (HuggingFace Hub)"
+    },
+    "nn_embedding_model": {
+        "path": "iris.ConvFilterBank",
+        "size_bytes": 0,
+        "md5": "N/A (HuggingFace Hub)"
+    }
+}

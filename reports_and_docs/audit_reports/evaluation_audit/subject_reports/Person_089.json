@@ -1,0 +1,25 @@
+{
+    "Subject ID": "Person_089",
+    "Mean Genuine Similarity": 0.261180335457291,
+    "Minimum Genuine Similarity": 0.2468341503267974,
+    "Maximum Genuine Similarity": 0.2788045200126729,
+    "Mean Impostor Similarity": 0.44104415088428284,
+    "Maximum Impostor Similarity": 0.49024252679075014,
+    "Failure Count": 9,
+    "False Reject Count": 0,
+    "False Accept Count": 9,
+    "Mean Center Offset": 3.3406983417846723,
+    "Maximum Center Offset": 3.895915092472313,
+    "Mean Iris Radius": 93.22430305480957,
+    "Maximum Iris Radius": 94.8294506072998,
+    "Mean Pupil Radius": 39.64002697847003,
+    "Maximum Pupil Radius": 40.93691251780309,
+    "Segmentation Outlier Count": 0,
+    "Embedding Outlier Count": 0,
+    "Quality Score Statistics": {
+        "Mean": 85.71727893069392,
+        "Min": 85.30784464699653,
+        "Max": 86.01454815267596,
+        "Std": 0.2282212131970736
+    }
+}

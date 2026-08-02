@@ -1,0 +1,16 @@
+{
+    "platt_deepprint": {
+        "coef": 3.991817075464669,
+        "intercept": -2.0825024194928523
+    },
+    "platt_sourceafis": {
+        "coef": 0.29203813050066574,
+        "intercept": -6.115422852956251
+    },
+    "fusion": {
+        "weight_deepprint": 1.7970300108633563,
+        "weight_sourceafis": 10.577588687302278,
+        "intercept": -5.677094171179531
+    },
+    "learned_cqi_threshold": 57.93626387319019
+}

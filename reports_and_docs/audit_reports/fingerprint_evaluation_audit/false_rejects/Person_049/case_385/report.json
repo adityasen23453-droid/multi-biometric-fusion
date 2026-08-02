@@ -1,0 +1,19 @@
+{
+    "Subject ID": "Person_049",
+    "SourceAFIS Similarity Score": 1.74146445102123,
+    "Decision Threshold": 19.310034358780364,
+    "Gallery Quality": {
+        "sharpness": 2091.2506626777604,
+        "blur": 0.47795420397676114,
+        "contrast": 65.00381648702684,
+        "mean_intensity": 216.85269998346106,
+        "quality_score": 80.3136926521959
+    },
+    "Probe Quality": {
+        "sharpness": 1568.1202461927844,
+        "blur": 0.6372997878437536,
+        "contrast": 78.85296199538891,
+        "mean_intensity": 203.26571200176414,
+        "quality_score": 84.64155062355903
+    }
+}

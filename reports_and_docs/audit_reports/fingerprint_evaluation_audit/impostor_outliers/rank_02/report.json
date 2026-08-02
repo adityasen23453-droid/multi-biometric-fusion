@@ -1,0 +1,20 @@
+{
+    "gallery_subject": "Person_092",
+    "probe_subject": "Person_011_11_3.tif",
+    "SourceAFIS Similarity Score": 39.10335330583199,
+    "Decision Threshold": 19.310034358780364,
+    "gallery_quality": {
+        "sharpness": 2437.146977325317,
+        "blur": 0.4101475461897767,
+        "contrast": 71.99436743424413,
+        "mean_intensity": 206.2936283698109,
+        "quality_score": 82.49823982320129
+    },
+    "probe_quality": {
+        "sharpness": 966.8963719208525,
+        "blur": 1.033168455849706,
+        "contrast": 46.87898523332694,
+        "mean_intensity": 233.37144412591653,
+        "quality_score": 53.32553776224877
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "gallery_subject": "Person_004",
+    "probe_subject": "Person_002_R_3",
+    "score": 0.3985907222548444,
+    "gallery_image": "iris_R_1.jpg",
+    "probe_image": "iris_R_3.jpg",
+    "gallery_quality": {
+        "sharpness": 1340.7508544921875,
+        "blur": 0.07452948486315442,
+        "occlusion_percentage": 15.86026391362827,
+        "reflection_percentage": 0.0,
+        "iris_visibility_percentage": 84.13973608637173,
+        "segmentation_confidence": 0.95,
+        "quality_score": 91.42675790207592
+    },
+    "probe_quality": {
+        "sharpness": 923.3639526367188,
+        "blur": 0.10818249642335487,
+        "occlusion_percentage": 32.44771316938635,
+        "reflection_percentage": 0.0,
+        "iris_visibility_percentage": 67.55228683061365,
+        "segmentation_confidence": 0.95,
+        "quality_score": 84.09977871430263
+    }
+}

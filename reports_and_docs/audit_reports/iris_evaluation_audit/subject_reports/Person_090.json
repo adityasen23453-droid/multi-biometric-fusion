@@ -1,0 +1,17 @@
+{
+    "Subject ID": "Person_090",
+    "Mean Genuine Similarity": 0.6690840363502503,
+    "Minimum Genuine Similarity": 0.5816349387168884,
+    "Maximum Genuine Similarity": 0.846327543258667,
+    "Mean Impostor Similarity": 0.17401565707511144,
+    "Maximum Impostor Similarity": 0.42637914419174194,
+    "Failure Count": 7,
+    "False Reject Count": 0,
+    "False Accept Count": 7,
+    "Quality Score Statistics": {
+        "Mean": 14.95983726530084,
+        "Min": 14.3645122781152,
+        "Max": 15.723518351259926,
+        "Std": 0.5491706776961545
+    }
+}

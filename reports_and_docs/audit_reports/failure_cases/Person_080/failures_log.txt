@@ -1,0 +1,19 @@
+Failure log for Problematic Subject: Person_080
+========================================
+- Genuine match failed with probe 3 (similarity score: 0.329559)
+- Genuine match failed with probe 2 (similarity score: 0.302320)
+- Genuine match failed with probe 4 (similarity score: 0.297641)
+- Genuine match failed with probe 5 (similarity score: 0.293069)
+- Imposter match between Gallery Person_080 and Probe Person_031_R_4 succeeded with score: 0.377171
+- Imposter match between Gallery Person_080 and Probe Person_093_R_2 succeeded with score: 0.378813
+- Imposter match between Gallery Person_080 and Probe Person_093_R_3 succeeded with score: 0.381021
+- Imposter match between Gallery Person_028 and Probe Person_080_R_4 succeeded with score: 0.389666
+- Imposter match between Gallery Person_029 and Probe Person_080_R_4 succeeded with score: 0.391367
+- Imposter match between Gallery Person_080 and Probe Person_093_R_4 succeeded with score: 0.394730
+- Imposter match between Gallery Person_080 and Probe Person_093_R_5 succeeded with score: 0.396102
+- Imposter match between Gallery Person_078 and Probe Person_080_R_2 succeeded with score: 0.404860
+- Imposter match between Gallery Person_080 and Probe Person_046_R_3 succeeded with score: 0.405121
+- Imposter match between Gallery Person_029 and Probe Person_080_R_3 succeeded with score: 0.405613
+- Imposter match between Gallery Person_059 and Probe Person_080_R_5 succeeded with score: 0.405646
+- Imposter match between Gallery Person_080 and Probe Person_007_R_4 succeeded with score: 0.405649
+- Imposter match between Gallery Person_080 and Probe Person_005_R_2 succeeded with score: 0.405825

@@ -34,10 +34,13 @@ __pycache__/
 *.svg
 *.html
 *.pdf
-!docs/images/*.png
-
+!reports_and_docs/docs/images/*.png
 
 # Datasets
+/data/raw/
+/data/chimeric/
+/data/embeddings/
+/data/databases_and_cache/
 /Chimeric_Dataset/
 /Chimeric_Dataset_Noisy/
 /FVC2002/
@@ -51,39 +54,17 @@ __pycache__/
 /iris dataset/
 /test_fingerprint/
 
-# Embedding & Cache folders
-/embeddings/
-/face_onnx_embeddings/
-/fingerprint_embeddings/
-/iris_embeddings/
-/audit_results/
-/evaluation_audit/
-/fg_evaluation_audit/
-/fingerprint_evaluation_audit/
-/socofing_evaluation_audit/
-/face_evaluation_audit/
-/iris_evaluation_audit/
-/Arc iris/
+# Archive & Scratch
+/archive/
 /scratch/
-/failure_cases/
-
-# JVM / JRE Binaries
-/java_libs/
 
 # Database & Cache files
 *.db
 multimodal_templates_cache.pkl
 transformer_templates_cache.pkl
 
-# Stale result / generated data files
-*.csv
-*.json
-*.log
-hs_err_pid*.log
-
 # IDE & OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-

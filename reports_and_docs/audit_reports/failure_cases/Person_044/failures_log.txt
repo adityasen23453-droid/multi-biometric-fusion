@@ -1,0 +1,7 @@
+Failure log for Problematic Subject: Person_044
+========================================
+- Imposter match between Gallery Person_044 and Probe Person_083_R_4 succeeded with score: 0.341213
+- Imposter match between Gallery Person_044 and Probe Person_083_R_2 succeeded with score: 0.326960
+- Imposter match between Gallery Person_044 and Probe Person_083_R_5 succeeded with score: 0.319624
+- Imposter match between Gallery Person_081 and Probe Person_044_R_4 succeeded with score: 0.308914
+- Imposter match between Gallery Person_044 and Probe Person_083_R_3 succeeded with score: 0.297135

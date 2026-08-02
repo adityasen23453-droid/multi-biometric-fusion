@@ -1,0 +1,41 @@
+{
+    "Subject ID": "Person_081",
+    "Gallery Image": "iris_R_1.jpg",
+    "Probe Image": "iris_R_5.jpg",
+    "Similarity Score": 0.4333676622039135,
+    "Decision Threshold": 0.4086382584529875,
+    "Gallery Segmentation": {
+        "Pupil X": 338.90911678494274,
+        "Pupil Y": 313.53609057310024,
+        "Pupil R": 32.399421953354924,
+        "Iris X": 345.7836428504378,
+        "Iris Y": 309.0959466907815,
+        "Iris R": 86.40009307861328
+    },
+    "Probe Segmentation": {
+        "Pupil X": 275.22520917282867,
+        "Probe Pupil Y": 213.19376955069936,
+        "Probe Pupil R": 31.57052553884001,
+        "Iris X": 281.3207897693438,
+        "Probe Iris Y": 207.64640994587893,
+        "Probe Iris R": 76.59103393554688
+    },
+    "Gallery Quality": {
+        "sharpness": 1204.76611328125,
+        "blur": 0.08293482367643432,
+        "occlusion_percentage": 32.09784287351168,
+        "reflection_percentage": 0.0,
+        "iris_visibility_percentage": 67.90215712648832,
+        "segmentation_confidence": 0.95,
+        "quality_score": 84.80032371564101
+    },
+    "Probe Quality": {
+        "sharpness": 1443.4962158203125,
+        "blur": 0.06922828796973426,
+        "occlusion_percentage": 5.416771805870968,
+        "reflection_percentage": 0.0,
+        "iris_visibility_percentage": 94.58322819412903,
+        "segmentation_confidence": 0.95,
+        "quality_score": 95.6706034006966
+    }
+}

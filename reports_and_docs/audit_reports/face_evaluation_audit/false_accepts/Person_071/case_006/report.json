@@ -1,0 +1,20 @@
+{
+    "Gallery Subject": "Person_071",
+    "Probe Filename": "Person_002_face_04.jpg",
+    "Similarity Score": 0.8477234840393066,
+    "Calibrated Decision Threshold": 0.5405781269073486,
+    "Gallery Quality Metrics": {
+        "sharpness": 23.274160772948797,
+        "blur": 41.19606891268526,
+        "contrast": 42.241874834627026,
+        "mean_intensity": 134.13794921875,
+        "quality_score": 14.597035532197873
+    },
+    "Probe Quality Metrics": {
+        "sharpness": 83.51128834618463,
+        "blur": 11.832738792286396,
+        "contrast": 58.99588144573336,
+        "mean_intensity": 134.42533203125,
+        "quality_score": 23.446890252562753
+    }
+}

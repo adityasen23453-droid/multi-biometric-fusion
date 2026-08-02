@@ -1,0 +1,4 @@
+Modality,Pre_BioHash_Raw_EER_%,Pre_BioHash_Raw_AUC,Pre_BioHash_Raw_Threshold,Post_BioHash_EER_%_Keyed,Post_BioHash_AUC_Keyed,Post_BioHash_Threshold_Keyed,Post_BioHash_EER_%_StolenToken,Post_BioHash_AUC_StolenToken,Post_BioHash_Threshold_StolenToken
+ArcFace (Face),0.0101,0.9999,0.5836,0.0000,1.0000,0.3711,0.0101,0.9999,0.3727
+ArcIris (Iris),0.2004,1.0000,0.2690,0.0495,1.0000,0.1367,0.9919,0.9997,0.1725
+DeepPrint (Fingerprint),5.6818,0.9876,0.6962,0.0000,1.0000,0.2227,5.9056,0.9871,0.4885

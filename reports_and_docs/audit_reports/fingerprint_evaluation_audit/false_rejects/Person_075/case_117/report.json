@@ -1,0 +1,21 @@
+{
+    "Subject ID": "Person_075",
+    "Fused Match Score": 0.43610714454663085,
+    "Decision Threshold": 0.6456456456456456,
+    "DeepPrint Cosine Score": 0.3367807865142822,
+    "SourceAFIS Similarity Score": 18.791988207403257,
+    "Gallery Quality": {
+        "sharpness": 2079.2901715680646,
+        "blur": 0.4807021701430373,
+        "contrast": 75.04329987342663,
+        "mean_intensity": 208.20914190418435,
+        "quality_score": 83.45103121044582
+    },
+    "Probe Quality": {
+        "sharpness": 1150.040435492223,
+        "blur": 0.8687792098045338,
+        "contrast": 56.6275355868909,
+        "mean_intensity": 228.90255113291803,
+        "quality_score": 63.697722290592324
+    }
+}

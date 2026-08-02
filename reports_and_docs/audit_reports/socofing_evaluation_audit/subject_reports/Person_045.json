@@ -1,0 +1,31 @@
+{
+    "Subject ID": 45,
+    "Modality": "Fingerprint (Right Thumb)",
+    "Gallery Path": "SOCOFing/Real\\45__M_Right_thumb_finger.BMP",
+    "Evaluations": {
+        "Easy": {
+            "Genuine Score Mean": 12.33019275408636,
+            "Genuine Score Min": 4.679305822270299,
+            "Genuine Score Max": 25.274480869143616,
+            "Impostor Score Mean": 1.4010411484734107,
+            "Impostor Score Max": 14.192714672579166,
+            "Identification Rank": 4
+        },
+        "Medium": {
+            "Genuine Score Mean": 13.328919798459781,
+            "Genuine Score Min": 0.04311186880657288,
+            "Genuine Score Max": 39.247411845891904,
+            "Impostor Score Mean": 1.7551467066933313,
+            "Impostor Score Max": 12.657496698470606,
+            "Identification Rank": 83
+        },
+        "Hard": {
+            "Genuine Score Mean": 7.99953436378581,
+            "Genuine Score Min": 0.0,
+            "Genuine Score Max": 22.8688265799831,
+            "Impostor Score Mean": 1.6855367859794315,
+            "Impostor Score Max": 13.699572904644832,
+            "Identification Rank": 1
+        }
+    }
+}

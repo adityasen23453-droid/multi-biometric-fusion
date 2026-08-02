@@ -1,0 +1,19 @@
+{
+    "Subject ID": "Person_041",
+    "Gallery Score": 0.5587937235832214,
+    "EER Threshold": 0.5670387148857117,
+    "Gallery Quality": {
+        "sharpness": 2541.9857453196587,
+        "blur": 0.3932385393195737,
+        "contrast": 83.24273606194366,
+        "mean_intensity": 191.70019708914495,
+        "quality_score": 86.01335501935739
+    },
+    "Probe Quality": {
+        "sharpness": 1123.1215444436061,
+        "blur": 0.8895835196317305,
+        "contrast": 83.8374787512032,
+        "mean_intensity": 184.0308106841612,
+        "quality_score": 71.12407388749526
+    }
+}

@@ -1,0 +1,10 @@
+Failure log for Problematic Subject: Person_040
+========================================
+- Genuine match failed with probe 5 (similarity score: 0.306725)
+- Imposter match between Gallery Person_040 and Probe Person_079_R_4 succeeded with score: 0.388401
+- Imposter match between Gallery Person_053 and Probe Person_040_R_5 succeeded with score: 0.389434
+- Imposter match between Gallery Person_040 and Probe Person_079_R_5 succeeded with score: 0.392587
+- Imposter match between Gallery Person_040 and Probe Person_079_R_3 succeeded with score: 0.395705
+- Imposter match between Gallery Person_040 and Probe Person_079_R_2 succeeded with score: 0.402967
+- Imposter match between Gallery Person_040 and Probe Person_086_R_5 succeeded with score: 0.403421
+- Imposter match between Gallery Person_099 and Probe Person_040_R_5 succeeded with score: 0.405149

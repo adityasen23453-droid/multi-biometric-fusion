@@ -26,7 +26,7 @@ Both fusion paradigms operate inside a simulated **Secure Cryptographic Enclave 
   - [Cross-Transformer Fusion Performance](#cross-transformer-fusion-performance)
   - [Score-Level Fusion Performance](#score-level-fusion-performance)
   - [Cryptographic Latency & Storage Benchmarks](#cryptographic-latency--storage-benchmarks)
-- [📁 Repository Structure](#-repository-structure)
+- [📁 Comprehensive Repository & Directory Architecture](#-comprehensive-repository--directory-architecture)
 - [⚙️ Usage Guide](#️-usage-guide)
 - [📄 License](#-license)
 
@@ -102,7 +102,7 @@ graph TD
 ## 🔬 Fusion Paradigms Deep-Dive
 
 ### 1. Adaptive Score-Level Fusion Engine
-The score-level fusion engine ([multimodal_fusion_pipeline.py](file:///d:/Biometric%20Fusion%20till%20iris%20emb%20-%20Copy/multimodal_fusion_pipeline.py)) processes outputs from three independent matchers:
+The score-level fusion engine ([src/pipelines/multimodal_fusion_pipeline.py](file:///d:/Biometric%20Fusion%20till%20iris%20emb%20-%20Copy/src/pipelines/multimodal_fusion_pipeline.py)) processes outputs from three independent matchers:
 - **Face:** ArcFace cosine similarity $s_{\text{face}} = \mathbf{e}_1 \cdot \mathbf{e}_2 \in [-1, 1]$.
 - **Iris:** OpenIris fractional Hamming distance $HD = \frac{\|(\mathbf{c}_1 \oplus \mathbf{c}_2) \cap \mathbf{m}_1 \cap \mathbf{m}_2\|}{\|\mathbf{m}_1 \cap \mathbf{m}_2\|}$, converted to similarity $s_{\text{iris}} = 1 - HD$.
 - **Fingerprint:** SourceAFIS minutiae match count score $s_{\text{fp}} \ge 0$.
@@ -132,24 +132,17 @@ Scores falling below the $0.15$ match probability floor are invalidated. If fewe
 
 #### Visualizations & Performance Metrics:
 <p align="center">
-  <img src="docs/images/score_level_roc_comparison.png" alt="Score-Level ROC Curve Comparison" width="48%">
-  <img src="docs/images/score_level_distributions.png" alt="Score-Level Fused Score Probability Distributions" width="48%">
+  <img src="reports_and_docs/metrics_and_plots/roc_curve.png" alt="Score-Level ROC Curve Comparison" width="48%">
+  <img src="reports_and_docs/metrics_and_plots/cmc_curve.png" alt="Score-Level CMC Curve" width="48%">
 </p>
 <p align="center">
-  <em>Figure 1: (Left) ROC Curves for individual fused modality combinations in Score-Level Fusion. (Right) Overlapping Genuine vs. Impostor probability score distributions in posterior match space.</em>
-</p>
-
-<p align="center">
-  <img src="docs/images/score_level_similarity_heatmap.png" alt="Score-Level Similarity Matrix Heatmap" width="70%">
-</p>
-<p align="center">
-  <em>Figure 2: Score-Level Multimodal Similarity Matrix Heatmap across subjects.</em>
+  <em>Figure 1: (Left) ROC Curves for individual fused modality combinations in Score-Level Fusion. (Right) CMC Curve across subjects.</em>
 </p>
 
 ---
 
 ### 2. Deep Cross-Transformer Fusion Engine
-The Cross-Transformer fusion engine ([transformer_fusion_pipeline.py](file:///d:/Biometric%20Fusion%20till%20iris%20emb%20-%20Copy/transformer_fusion_pipeline.py)) executes feature-level fusion via self-attention:
+The Cross-Transformer fusion engine ([src/pipelines/transformer_fusion_pipeline.py](file:///d:/Biometric%20Fusion%20till%20iris%20emb%20-%20Copy/src/pipelines/transformer_fusion_pipeline.py)) executes feature-level fusion via self-attention:
 
 1. **Concatenation & Feature Projection:**
    Gallery embedding $\mathbf{g}_m$ and probe embedding $\mathbf{p}_m$ ($512$-D each) are concatenated into a $1024$-D vector $[\mathbf{g}_m \odot \mathbf{p}_m \,\|\, |\mathbf{g}_m - \mathbf{p}_m|]$, then projected to a shared $D_{\text{model}} = 128$ subspace via modality-specific linear layers.
@@ -164,22 +157,6 @@ The Cross-Transformer fusion engine ([transformer_fusion_pipeline.py](file:///d:
    A linear classifier maps $\mathbf{f}_{\text{fused}}$ through a sigmoid function to output the final match score $S_{\text{transformer}} \in [0, 1]$.
 6. **Modality Dropout Training:**
    During training, modalities are randomly dropped (Face: 40%, Iris: 15%, Fingerprint: 15%), ensuring the model remains accurate even when sensors are unavailable.
-
-#### Visualizations & Performance Metrics:
-<p align="center">
-  <img src="docs/images/cross_transformer_roc_comparison.png" alt="Cross-Transformer Combination ROC Comparison" width="48%">
-  <img src="docs/images/transformer_score_distributions.png" alt="Cross-Transformer Fused Score Distributions" width="48%">
-</p>
-<p align="center">
-  <em>Figure 3: (Left) Comparative ROC Curves for Cross-Transformer across modality combinations (face_iris_fp, face_iris, iris_fp, face_fp). (Right) Extreme separation between genuine (blue) and impostor (red) scores under tri-stream Transformer fusion.</em>
-</p>
-
-<p align="center">
-  <img src="docs/images/transformer_confusion_matrix.png" alt="Cross-Transformer 1:N Identification Confusion Matrix" width="60%">
-</p>
-<p align="center">
-  <em>Figure 4: Diagonal 1:N Closed-Set Identification Confusion Matrix Heatmap for Tri-Stream Cross-Transformer Fusion (100.00% Rank-1 Accuracy).</em>
-</p>
 
 ---
 
@@ -217,48 +194,111 @@ Evaluations conducted on **100 chimeric subjects** (60 calibration / 40 testing 
 | **True Acceptance Rate (TAR) at target FAR** | **99.6154%** |
 | **EER Crossing Threshold** | 0.6500 |
 
-### Cryptographic Latency & Storage Benchmarks
-
-<p align="center">
-  <img src="docs/images/pqc_key_generation_latency.png" alt="PQC Key Generation Latency" width="32%">
-  <img src="docs/images/biometric_cryptographic_pipeline_latency.png" alt="Biometric & Cryptographic Pipeline Latency Breakdown" width="32%">
-  <img src="docs/images/storage_expansion_ratio.png" alt="Storage Footprint Expansion Ratio" width="32%">
-</p>
-<p align="center">
-  <em>Figure 5: (Left) Asymmetric PQC Key Pair Generation Latencies (ML-KEM-768 & ML-DSA-65). (Center) End-to-End Ingestion Pipeline Latency breakdown showing warm BioHash projection cache speedup. (Right) Cryptographic Storage Expansion Ratios per modality.</em>
-</p>
-
-- **PQC Key Generation:** ML-KEM-768 ~0.22 ms | ML-DSA-65 ~0.20 ms.
-- **Cancelable BioHash Transform:** Cold-start ~45.2 ms $\to$ **Warm-cached 0.04 ms** (**950x+ speedup**).
-- **Enclave Cryptography Envelope Wrap:** ~1.0 ms (KEM encapsulation + DSA signing).
-- **SQLite Storage Expansion Ratio:**
-  - Face Embedding: 2.2 KB raw $\to$ **6.6 KB encrypted** (2.98x).
-  - Iris Code & Mask: 33.0 KB raw $\to$ **37.5 KB encrypted** (1.13x).
-  - Fingerprint Template: 0.6 KB raw $\to$ **5.0 KB encrypted** (7.83x).
-
 ---
 
-## 📁 Repository Structure
+## 📁 Comprehensive Repository & Directory Architecture
+
+The repository is organized into a modular, clean, and professional directory hierarchy:
 
 ```
-├── docs/images/                             # Tracked Performance Visualizations & Diagrams
-├── multimodal_fusion_pipeline.py            # Adaptive Score-Level Fusion Pipeline & Calibrator
-├── transformer_fusion_pipeline.py           # Deep Cross-Transformer Fusion Model & Pipeline
-├── run_cross_transformer_combination_audits.py # Forensic Audit Suite & PDF Generator for Cross-Transformer
-├── run_transformer_forensic_audits.py       # Single-run Transformer Forensic Audit Generator
-├── verify_subject.py                        # Score-Level Fusion Subject Verification Engine
-├── verify_subject_transformer.py            # Cross-Transformer Subject Verification Engine
-├── verify_transformer_sqlite_e2e.py         # End-to-End SQLite PQC Enclave Verification Demo
-├── enroll_transformer_templates_sqlite.py   # Transformer Template SQLite DB Ingestion
-├── benchmark_pqc_performance.py             # Latency & Cryptographic Performance Profiler
-├── create_encryption_visualizations.py      # Encryption & Latency Visualization Suite
-├── pqc_helper.py                            # NIST ML-KEM-768 & ML-DSA-65 Cryptographic Wrapper
-├── cancelable_transforms.py                 # BioHash & Keyed Permutation Transform Functions
-├── database_wrapper.py                      # SQLite Biometric Database & Security Verification Interface
-├── config.yaml                              # System Configuration Parameters
-├── extractors/                              # SourceAFIS Java Bridge & Feature Extractors
-├── matchers/                                # Matcher Implementations
-└── Third fusion pipeline/                   # Experimental Pipeline Variants
+d:/Biometric Fusion till iris emb - Copy/
+├── config.yaml                       # Root configuration file for parameters & paths
+├── README.md                         # Main repository documentation & guide
+├── database_schema.sql               # Primary SQLite database schema definition
+├── database_schema_pg.sql            # PostgreSQL schema variant
+├── information.md                    # System architecture notes & technical references
+├── project_structure.md              # Detailed project directory tree reference
+│
+├── src/                              # Modular Core Source Code
+│   ├── pipelines/                    # Multimodal, Transformer, Score-to-Feature & Iris fusion pipelines
+│   │   ├── multimodal_fusion_pipeline.py    # Adaptive Score-Level Fusion Engine & Calibrator
+│   │   ├── transformer_fusion_pipeline.py   # Deep Cross-Transformer Feature Fusion Engine
+│   │   ├── score2feature_fusion_pipeline.py # Hybrid score-to-feature level fusion engine
+│   │   └── open_iris_pipeline.py            # Open-Iris pipeline interface wrapper
+│   ├── extractors/                   # Modality-specific feature extraction engines
+│   │   ├── resnet_extractor.py              # ResNet deep feature extractor
+│   │   └── sourceafis_client.py             # Python-Java bridge client for SourceAFIS minutiae
+│   ├── matchers/                     # Matcher engines & score normalizers
+│   │   ├── score_normalizer.py              # Score normalizers (MinMax, Z-score, Tanh)
+│   │   └── sourceafis_matcher.py            # Minutiae match score calculator
+│   ├── security/                     # Encryption, PQC, TEE Enclave & Cancelable Biometrics
+│   │   ├── cancelable_transforms.py         # Face BioHash (QR projection) & Iris permutation
+│   │   ├── pqc_helper.py                    # NIST ML-KEM-768 & ML-DSA-65 wrapper
+│   │   ├── database_wrapper.py              # Secure SQLite DB wrapper with signature checks
+│   │   └── enroll_transformer_templates_sqlite.py # SQLite DB template enrollment & encryption
+│   ├── data_processing/              # Feature extraction, quality ranking & dataset building
+│   │   ├── extract_chimeric_face_onnx_embeddings.py # ONNX ArcFace feature extractor
+│   │   ├── extract_chimeric_fingerprint_embeddings.py # DeepPrint fingerprint feature extractor
+│   │   ├── extract_chimeric_iris_embeddings.py # ArcIris polar normalized iris extractor
+│   │   ├── extract_transformer_embeddings.py   # Multi-modality embedding extractor
+│   │   ├── process_biometrics.py               # Quality ranking & chimeric dataset builder
+│   │   ├── generate_mappings.py                # Cross-dataset mapping generator
+│   │   └── fix_data_leakage.py                 # Split verification to prevent data leakage
+│   ├── third_fusion_pipeline/        # Third fusion engine sub-package (eval, fusion, metrics)
+│   ├── java_libs/                    # Java .jar dependencies for SourceAFIS minutiae bridge
+│   └── open-iris/                    # Open-Iris framework implementation
+│
+├── scripts/                          # Execution, Audit, Benchmark & Reporting Scripts
+│   ├── audits/                       # Forensic evaluation audit runners across modalities
+│   │   ├── run_comprehensive_audit.py          # Master audit runner across all models
+│   │   ├── run_cross_transformer_combination_audits.py # Cross-Transformer audit suite
+│   │   ├── run_transformer_forensic_audits.py  # Single-run Transformer audit suite
+│   │   ├── run_arcface_forensic_audit.py       # Face modality forensic audit
+│   │   ├── run_arciris_forensic_audit.py       # Iris modality forensic audit
+│   │   ├── run_deepprint_forensic_audit.py     # Fingerprint modality forensic audit
+│   │   ├── audit_face_recognition.py           # Face recognition evaluation pipeline audit
+│   │   └── audit_iris_recognition.py           # Iris recognition evaluation pipeline audit
+│   ├── benchmarks/                   # System performance & PQC cryptographic profilers
+│   │   ├── benchmark_pqc_performance.py        # Latency & throughput profiler for PQC
+│   │   ├── benchmark_encryption_evaluation.py   # Template encryption latency profiler
+│   │   └── benchmark_stages.py                 # Pipeline stage execution timer
+│   ├── reporting/                    # Heatmap, plot engines & master PDF report generators
+│   │   ├── generate_30page_master_pdf.py       # 30-page master PDF audit report generator
+│   │   ├── generate_authentic_master_pdf.py    # Authentic master PDF generator
+│   │   ├── generate_biometric_excel.py         # Multi-tab evaluation Excel builder
+│   │   ├── generate_face_heatmap.py            # Face score similarity heatmap generator
+│   │   ├── generate_fingerprint_heatmap.py     # Fingerprint score similarity heatmap generator
+│   │   ├── generate_iris_heatmap.py            # Iris score similarity heatmap generator
+│   │   └── create_encryption_visualizations.py # Cryptographic latency bar chart plotter
+│   ├── verification/                 # System verification & single-pair demo runners
+│   │   ├── verify_subject.py                   # Score-Level subject verification tool
+│   │   ├── verify_subject_transformer.py       # Cross-Transformer subject verification tool
+│   │   ├── verify_transformer_sqlite_e2e.py    # End-to-End SQLite TEE verification test
+│   │   └── run_arciris_single_pair_demo.py     # Single-pair demo runner
+│   └── downloads/                    # Weight and raw dataset download automation
+│       ├── download_arciris_weights.py         # ArcIris segmentation weights downloader
+│       ├── download_dependencies.py            # System dependencies downloader
+│       └── download_fvc2002.py                 # FVC2002 database archive downloader
+│
+├── tests/                            # Automated Testing Suite
+│   ├── test_cancelable_transforms.py # BioHash & Iris permutation tests
+│   ├── test_fingerprint_cache_determinism.py # Template cache determinism test
+│   ├── test_iris.py                  # Iris feature extraction test
+│   ├── test_pqc_helper.py             # ML-KEM-768 & ML-DSA-65 unit tests
+│   └── test_fingerprint/             # Fingerprint unit test package
+│
+├── data/                             # Data Assets, Datasets, Embeddings & Database Caches
+│   ├── raw/                          # Raw source biometric datasets (Face, Fingerprint, Iris, FVC2002, SOCOFing)
+│   ├── chimeric/                     # Clean & noisy chimeric datasets (Used_Faces, Used_Fingerprints, Used_Irises)
+│   ├── embeddings/                   # Extracted 512-D embeddings (.npy files & casia_iris_embeddings.npz)
+│   └── databases_and_cache/          # Enclave SQLite DBs (.db), template caches (.pkl, .bin) & Excel logs
+│
+├── models/                           # Neural Network Checkpoints & Weights
+│   ├── DeepPrint_Tex_512/            # DeepPrint model weights directory
+│   └── transformer_model.pt          # PyTorch Cross-Transformer fusion model checkpoint
+│
+├── reports_and_docs/                 # Comprehensive Reports, Documentation & PDF Guides
+│   ├── pdf_guides/                   # Comprehensive PDF technical guides & master reports
+│   ├── audit_reports/                # Modality audit subfolders & detailed markdown audit reports
+│   ├── mappings/                     # Face, Fingerprint, and Iris mapping documentation files
+│   ├── metrics_and_plots/            # Score CSVs, JSON evaluation summaries & PNG performance figures
+│   └── docs/                         # System architecture documentation images & diagrams
+│
+└── archive/                          # Archive Folder for Temporary & Unnecessary Files
+    ├── logs/                         # Execution logs & JVM crash logs (hs_err_pid*.log, *.log)
+    ├── temp_dbs/                     # Intermediate & benchmark temporary SQLite databases
+    ├── deprecated/                   # Downloaded HTML pages (gdrive_page.html) & duplicate PDFs
+    └── scratch_scripts/              # Historical diagnostic and experimental scratch scripts
 ```
 
 ---
@@ -276,25 +316,25 @@ Evaluations conducted on **100 chimeric subjects** (60 calibration / 40 testing 
 ### 1. Run Adaptive Score-Level Fusion Pipeline
 Extract biometric templates, fit logistic score calibration models, optimize combination thresholds, and compute EER performance:
 ```bash
-python multimodal_fusion_pipeline.py --dataset_dir Chimeric_Dataset_Noisy
+python src/pipelines/multimodal_fusion_pipeline.py --dataset_dir data/chimeric/Chimeric_Dataset_Noisy
 ```
 
 ### 2. Train & Evaluate Cross-Transformer Fusion Engine
 Train the PyTorch Cross-Transformer model with Modality Dropout and evaluate feature-level fusion performance:
 ```bash
-python transformer_fusion_pipeline.py
+python src/pipelines/transformer_fusion_pipeline.py
 ```
 
 ### 3. Generate Complete Forensic Audits & PDF Reports
 Run the comprehensive combination audit suite to evaluate all modality subsets (`face_iris_fp`, `face_iris`, `face_fp`, `iris_fp`) and generate audit PDF reports:
 ```bash
-python run_cross_transformer_combination_audits.py
+python scripts/audits/run_cross_transformer_combination_audits.py
 ```
 
 ### 4. Run End-to-End PQC Enclave Verification
 Verify a subject using SQLite-stored, post-quantum encrypted, signed templates inside the simulated TEE:
 ```bash
-python verify_transformer_sqlite_e2e.py
+python scripts/verification/verify_transformer_sqlite_e2e.py
 ```
 
 ---

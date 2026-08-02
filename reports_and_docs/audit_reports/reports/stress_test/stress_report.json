@@ -1,0 +1,42 @@
+{
+    "modalities": [
+        "face",
+        "iris",
+        "fingerprint"
+    ],
+    "fusion_mode": "c",
+    "hard_negatives": {
+        "min_margin": 0.2192613184452057,
+        "avg_margin": 0.4524838328361511
+    },
+    "ultra_low_far": {
+        "threshold": 0.46541714668273926,
+        "frr": 0.0,
+        "far_actual": 0.0001282051282051282
+    },
+    "modality_dropout": {
+        "baseline": 0.0,
+        "drop_face": 0.01730769230769231,
+        "drop_iris": 0.0,
+        "drop_fingerprint": 0.0
+    },
+    "robustness": {
+        "noise": {
+            "severities": {
+                "0.2": {
+                    "eer": 0.0,
+                    "degradation": 0.0
+                },
+                "0.5": {
+                    "eer": 0.0,
+                    "degradation": 0.0
+                },
+                "0.8": {
+                    "eer": 0.0014102564102564104,
+                    "degradation": 0.0014102564102564104
+                }
+            },
+            "baseline_eer": 0.0
+        }
+    }
+}

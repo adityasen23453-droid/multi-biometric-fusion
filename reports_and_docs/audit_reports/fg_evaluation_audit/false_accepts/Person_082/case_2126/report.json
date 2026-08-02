@@ -1,0 +1,20 @@
+{
+    "Gallery Subject": "Person_082",
+    "Probe Filename": "Person_002_fingerprint_3.tif",
+    "Similarity Score": 0.7503384351730347,
+    "Calibrated Decision Threshold": 0.7387480139732361,
+    "Gallery Quality Metrics": {
+        "sharpness": 809.030742794549,
+        "blur": 1.2345210461396445,
+        "contrast": 42.335222563680105,
+        "mean_intensity": 238.3761301615304,
+        "quality_score": 61.77160161882297
+    },
+    "Probe Quality Metrics": {
+        "sharpness": 756.9920168705914,
+        "blur": 1.3192751081054268,
+        "contrast": 54.01487333346588,
+        "mean_intensity": 223.84667015822262,
+        "quality_score": 62.29916892894357
+    }
+}

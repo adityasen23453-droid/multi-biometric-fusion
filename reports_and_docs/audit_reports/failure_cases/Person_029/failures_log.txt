@@ -1,0 +1,9 @@
+Failure log for Problematic Subject: Person_029
+========================================
+- Genuine match failed with probe 2 (similarity score: 0.354997)
+- Genuine match failed with probe 4 (similarity score: 0.333905)
+- Genuine match failed with probe 5 (similarity score: 0.303143)
+- Genuine match failed with probe 3 (similarity score: 0.296869)
+- Imposter match between Gallery Person_029 and Probe Person_080_R_4 succeeded with score: 0.391367
+- Imposter match between Gallery Person_029 and Probe Person_074_R_5 succeeded with score: 0.399964
+- Imposter match between Gallery Person_029 and Probe Person_080_R_3 succeeded with score: 0.405613

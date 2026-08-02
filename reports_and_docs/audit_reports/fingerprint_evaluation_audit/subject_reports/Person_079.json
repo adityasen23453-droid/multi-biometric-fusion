@@ -1,0 +1,18 @@
+{
+    "Subject ID": "Person_079",
+    "Mean Genuine Score": 96.62759410141658,
+    "Minimum Genuine Score": 38.0392304836558,
+    "Mean Impostor Score": 1.539760810900762,
+    "Maximum Impostor Score": 15.757707834884195,
+    "False Reject Count": 0,
+    "False Accept Count": 0,
+    "Preprocessing Outlier Count": 2,
+    "Quality Score Statistics": {
+        "count": 9.0,
+        "mean": 65.14751448821609,
+        "median": 65.88762954304286,
+        "std": 9.710398534760403,
+        "min": 49.55866250559229,
+        "max": 77.62897045259889
+    }
+}

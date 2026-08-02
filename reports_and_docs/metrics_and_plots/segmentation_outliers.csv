@@ -1,0 +1,32 @@
+Subject ID,Filename,Path,Pupil R,Iris R,Center Offset,Flags
+Person_002,iris_R_5.jpg,Chimeric_Dataset_Noisy/testing\Person_002\iris_R_5.jpg,57.21742793820024,97.59186935424805,2.2431854993720086,PupilOutlier
+Person_016,iris_R_4.jpg,Chimeric_Dataset_Noisy/testing\Person_016\iris_R_4.jpg,43.80446865432328,115.98373222351074,1.3403408088781608,IrisOutlier
+Person_020,iris_R_1.jpg,Chimeric_Dataset_Noisy/testing\Person_020\iris_R_1.jpg,19.792068371138612,96.32411193847656,5.9590812431729425,PupilOutlier
+Person_023,iris_R_3.jpg,Chimeric_Dataset_Noisy/testing\Person_023\iris_R_3.jpg,56.52405756287907,100.20306968688965,0.21664338723091703,PupilOutlier
+Person_023,iris_R_4.jpg,Chimeric_Dataset_Noisy/testing\Person_023\iris_R_4.jpg,56.77619044882723,99.79647636413574,2.6142270145943916,PupilOutlier
+Person_024,iris_R_3.jpg,Chimeric_Dataset_Noisy/testing\Person_024\iris_R_3.jpg,36.91956539333021,79.49853897094727,2.398223794444465,IrisOutlier
+Person_029,iris_R_1.jpg,Chimeric_Dataset_Noisy/testing\Person_029\iris_R_1.jpg,55.852573814040994,105.1481990814209,2.7702131816321605,PupilOutlier
+Person_040,iris_R_5.jpg,Chimeric_Dataset_Noisy/testing\Person_040\iris_R_5.jpg,57.72088815061409,96.15538597106934,9.74538875875099,PupilOutlier  OffsetOutlier
+Person_053,iris_R_3.jpg,Chimeric_Dataset_Noisy/testing\Person_053\iris_R_3.jpg,30.51572639818415,79.48065185546875,2.9174139033289666,IrisOutlier
+Person_053,iris_R_4.jpg,Chimeric_Dataset_Noisy/testing\Person_053\iris_R_4.jpg,30.969748517821206,78.46058654785156,3.689492665627009,IrisOutlier
+Person_055,iris_R_1.jpg,Chimeric_Dataset_Noisy/testing\Person_055\iris_R_1.jpg,27.70420744203096,90.40264129638672,11.779567355048226,OffsetOutlier
+Person_055,iris_R_2.jpg,Chimeric_Dataset_Noisy/testing\Person_055\iris_R_2.jpg,27.94800397309587,90.46747970581055,12.250540981895728,OffsetOutlier
+Person_055,iris_R_3.jpg,Chimeric_Dataset_Noisy/testing\Person_055\iris_R_3.jpg,27.69792541363168,87.90393257141113,14.317622588671744,OffsetOutlier
+Person_055,iris_R_4.jpg,Chimeric_Dataset_Noisy/testing\Person_055\iris_R_4.jpg,29.57293948970195,91.03472900390625,12.303718973427104,OffsetOutlier
+Person_055,iris_R_5.jpg,Chimeric_Dataset_Noisy/testing\Person_055\iris_R_5.jpg,28.818975425584284,91.60113143920898,11.656347112248802,OffsetOutlier
+Person_062,iris_R_3.jpg,Chimeric_Dataset_Noisy/testing\Person_062\iris_R_3.jpg,28.911830013206846,79.49134826660156,4.738865431639676,IrisOutlier
+Person_062,iris_R_4.jpg,Chimeric_Dataset_Noisy/testing\Person_062\iris_R_4.jpg,30.135630347306865,79.02810287475586,4.293054083888401,IrisOutlier
+Person_062,iris_R_5.jpg,Chimeric_Dataset_Noisy/testing\Person_062\iris_R_5.jpg,27.47802952065896,77.85471725463867,4.641457171821132,IrisOutlier
+Person_073,iris_R_3.jpg,Chimeric_Dataset_Noisy/testing\Person_073\iris_R_3.jpg,36.250989822840786,78.67816925048828,5.614777660489144,IrisOutlier
+Person_079,iris_R_5.jpg,Chimeric_Dataset_Noisy/testing\Person_079\iris_R_5.jpg,49.41913416233311,110.13585662841797,8.657308040015403,IrisOutlier
+Person_080,iris_R_5.jpg,Chimeric_Dataset_Noisy/testing\Person_080\iris_R_5.jpg,57.14752193505857,106.12413024902344,7.467783995676097,PupilOutlier
+Person_081,iris_R_5.jpg,Chimeric_Dataset_Noisy/testing\Person_081\iris_R_5.jpg,31.57052553884001,76.59103393554688,8.241923403781723,IrisOutlier OffsetOutlier
+Person_085,iris_R_1.jpg,Chimeric_Dataset_Noisy/testing\Person_085\iris_R_1.jpg,42.91777012618683,113.29681873321533,8.046026736698963,IrisOutlier
+Person_085,iris_R_2.jpg,Chimeric_Dataset_Noisy/testing\Person_085\iris_R_2.jpg,41.88362666338128,113.32727766036987,8.209201357135266,IrisOutlier
+Person_085,iris_R_3.jpg,Chimeric_Dataset_Noisy/testing\Person_085\iris_R_3.jpg,42.29210587335845,114.05517292022705,8.555866516354119,IrisOutlier
+Person_085,iris_R_4.jpg,Chimeric_Dataset_Noisy/testing\Person_085\iris_R_4.jpg,40.907930309289306,110.23313808441162,4.070849108806301,IrisOutlier
+Person_085,iris_R_5.jpg,Chimeric_Dataset_Noisy/testing\Person_085\iris_R_5.jpg,40.77237269661204,111.1777515411377,6.403432174346527,IrisOutlier
+Person_087,iris_R_4.jpg,Chimeric_Dataset_Noisy/testing\Person_087\iris_R_4.jpg,19.486427267804732,80.87493133544922,4.373744489537105,PupilOutlier
+Person_098,iris_R_1.jpg,Chimeric_Dataset_Noisy/testing\Person_098\iris_R_1.jpg,27.3848479018356,75.81747436523438,3.378358838130656,IrisOutlier
+Person_098,iris_R_3.jpg,Chimeric_Dataset_Noisy/testing\Person_098\iris_R_3.jpg,26.760351557122124,79.95328521728516,3.366140761826052,IrisOutlier
+Person_098,iris_R_5.jpg,Chimeric_Dataset_Noisy/testing\Person_098\iris_R_5.jpg,37.510620911985036,75.41368103027344,2.45407920033023,IrisOutlier

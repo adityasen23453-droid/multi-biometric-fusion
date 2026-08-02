@@ -1,0 +1,66 @@
+{
+    "total_identities": 100,
+    "total_genuine_comparisons": 500,
+    "total_impostor_comparisons": 49500,
+    "total_comparisons": 50000,
+    "per_modality_metrics": [
+        {
+            "Modality": "ArcFace (Face)",
+            "Pre_BioHash_Raw_EER_%": 0.0101010101010101,
+            "Pre_BioHash_Raw_AUC": 0.999933111111111,
+            "Pre_BioHash_Raw_Threshold": 0.5836367492723946,
+            "Post_BioHash_EER_%_Keyed": 0.0,
+            "Post_BioHash_AUC_Keyed": 0.9999914747474747,
+            "Post_BioHash_Threshold_Keyed": 0.3710937798023224,
+            "Post_BioHash_EER_%_StolenToken": 0.0101010101010101,
+            "Post_BioHash_AUC_StolenToken": 0.9999282828282829,
+            "Post_BioHash_Threshold_StolenToken": 0.3726720656409408
+        },
+        {
+            "Modality": "ArcIris (Iris)",
+            "Pre_BioHash_Raw_EER_%": 0.2004008016032064,
+            "Pre_BioHash_Raw_AUC": 0.999978804190434,
+            "Pre_BioHash_Raw_Threshold": 0.2689865827560425,
+            "Post_BioHash_EER_%_Keyed": 0.04953460099400255,
+            "Post_BioHash_AUC_Keyed": 0.9999868565697618,
+            "Post_BioHash_Threshold_Keyed": 0.1367187575966704,
+            "Post_BioHash_EER_%_StolenToken": 0.9918827554098095,
+            "Post_BioHash_AUC_StolenToken": 0.9997088162276254,
+            "Post_BioHash_Threshold_StolenToken": 0.17249504985317352
+        },
+        {
+            "Modality": "DeepPrint (Fingerprint)",
+            "Pre_BioHash_Raw_EER_%": 5.681818181818182,
+            "Pre_BioHash_Raw_AUC": 0.9876397497704317,
+            "Pre_BioHash_Raw_Threshold": 0.696201741695404,
+            "Post_BioHash_EER_%_Keyed": 0.0,
+            "Post_BioHash_AUC_Keyed": 0.9999890694131396,
+            "Post_BioHash_Threshold_Keyed": 0.2226562798023224,
+            "Post_BioHash_EER_%_StolenToken": 5.90564738292011,
+            "Post_BioHash_AUC_StolenToken": 0.9871319340095166,
+            "Post_BioHash_Threshold_StolenToken": 0.488456213652198
+        }
+    ],
+    "fused_score_metrics": {
+        "pre_biohash_fused_eer_%": 0.0,
+        "pre_biohash_fused_threshold": 0.7097371797109511,
+        "post_biohash_fused_eer_%": 0.0,
+        "post_biohash_fused_threshold": 0.7736728082658506,
+        "delta_fused_eer_%_points": 0.0
+    },
+    "speed_metrics_ms": {
+        "cache_miss_mean_ms": 46.305376400043315,
+        "cache_miss_std_ms": 48.92256569719217,
+        "cache_miss_min_ms": 31.139200000325218,
+        "cache_miss_max_ms": 500.7108999998309,
+        "cache_hit_mean_ms": 0.03964319999795407,
+        "cache_hit_std_ms": 0.0051855659203706075,
+        "cache_hit_min_ms": 0.0380000019504223,
+        "cache_hit_max_ms": 0.10280000060447492
+    },
+    "serialized_sizes_bytes": {
+        "pre_biohash_raw_vector": 2200,
+        "post_biohash_bipolar_vector": 2200
+    },
+    "notes": "Post_BioHash_EER_%_Keyed represents 2FA token security (tok_g != tok_p). Post_BioHash_EER_%_StolenToken represents zero-effort stolen-key attack (tok_g == tok_p)."
+}

@@ -1,0 +1,9 @@
+Failure log for Problematic Subject: Person_089
+========================================
+- Imposter match between Gallery Person_089 and Probe Person_097_R_3 succeeded with score: 0.401404
+- Imposter match between Gallery Person_089 and Probe Person_097_R_5 succeeded with score: 0.401898
+- Imposter match between Gallery Person_089 and Probe Person_095_R_4 succeeded with score: 0.402224
+- Imposter match between Gallery Person_089 and Probe Person_095_R_3 succeeded with score: 0.404232
+- Imposter match between Gallery Person_089 and Probe Person_097_R_4 succeeded with score: 0.404349
+- Imposter match between Gallery Person_099 and Probe Person_089_R_4 succeeded with score: 0.405250
+- Imposter match between Gallery Person_089 and Probe Person_005_R_3 succeeded with score: 0.405877

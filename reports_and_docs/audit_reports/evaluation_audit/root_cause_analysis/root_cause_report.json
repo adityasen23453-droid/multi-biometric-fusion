@@ -1,0 +1,9 @@
+{
+    "total_failures": 1,
+    "percentage_failures_explained": 0.0,
+    "predictors": {
+        "center_offset_threshold_px": 9.0,
+        "occlusion_threshold_percentage": 20.0,
+        "segmentation_confidence_threshold": 0.85
+    }
+}

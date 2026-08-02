@@ -1,0 +1,20 @@
+{
+    "Gallery Subject": "Person_024",
+    "Probe Filename": "Person_061_iris_R_1.jpg",
+    "Similarity Score": 0.3510280251502991,
+    "Calibrated Decision Threshold": 0.32597237825393677,
+    "Gallery Quality Metrics": {
+        "sharpness": 74.52354089419048,
+        "blur": 13.240904599547495,
+        "contrast": 30.635038356323594,
+        "mean_intensity": 93.01131510416667,
+        "quality_score": 14.044861940002551
+    },
+    "Probe Quality Metrics": {
+        "sharpness": 67.19696243790521,
+        "blur": 14.66340969233815,
+        "contrast": 41.016720284317,
+        "mean_intensity": 89.46666015625,
+        "quality_score": 16.84954283512338
+    }
+}
