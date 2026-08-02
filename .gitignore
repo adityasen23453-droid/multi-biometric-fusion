@@ -6,7 +6,7 @@ __pycache__/
 *.npz
 *.pickle
 
-# Large Binaries / Weights / Models
+# Large Binaries / Weights / Models / JRE
 *.onnx
 *.pth
 *.pt
@@ -16,6 +16,8 @@ __pycache__/
 *.weights
 *.h5
 /models/
+/src/java_libs/
+/java_libs/
 
 # Libraries & Archives
 *.jar
